@@ -266,6 +266,15 @@ const Places = (() => {
     return [...best.values()].sort((a, b) => a.d - b.d).slice(0, n);
   }
 
+  function poiFromPlace(it, lang, cat) {
+    const c = center(it);
+    return { n: label(it, lang).trim().slice(0, 40), d: String(cat || '').slice(0, 200), lat: c[0], lon: c[1] };
+  }
+  function poiDup(list, x, max = 30) {
+    const n = norm(x.n);
+    return (list || []).some(p => norm(p.n) === n && dist([p.lat, p.lon], [x.lat, x.lon]) <= max);
+  }
+
   function nearPlace(idx, p, max = 60) {
     let best = null, bd = max;
     for (const it of (idx && idx.items) || []) for (const q of it.pts) {
@@ -380,6 +389,6 @@ const Places = (() => {
 
   const poiHit = (p, q) =>presetHit(p.n, q) || (!!p.d && presetHit(p.d, q));
 
-  return { norm, build, search, label, access, between, route, stopWalks, net, center, dist, locate, inArea, nearest, nearPlace, presets, presetHit, presetIcon, pois, poiHit, routes, routeKey, ROUTE_MAX, SLOTS, ICONS, AREA, MAX_ACC, POI_MAX, RANK, WALK_V };
+  return { norm, build, search, label, access, between, route, stopWalks, net, center, dist, locate, inArea, nearest, nearPlace, poiFromPlace, poiDup, presets, presetHit, presetIcon, pois, poiHit, routes, routeKey, ROUTE_MAX, SLOTS, ICONS, AREA, MAX_ACC, POI_MAX, RANK, WALK_V };
 })();
 if (typeof module !== 'undefined') module.exports = Places;

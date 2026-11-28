@@ -1241,6 +1241,7 @@
     }
     const full = pois.length >= Places.POI_MAX;
     if (!full) h += `<p class="plsubh">${esc(t('poiAddHdr'))}</p>`;
+    if (!full) h += `<input type="search" class="pq" placeholder="${esc(t('poiFind'))}" aria-label="${esc(t('poiFind'))}" autocomplete="off"><div class="plist"></div>`;
     h += `<div class="pact"><button type="button" class="btn sm pgps" data-pa="gps" ${full ? 'disabled' : ''}>${uiSvg('locate')}${esc(t('preHere'))}</button><button type="button" class="btn sm pmap" data-pa="add" ${full ? 'disabled' : ''}>${uiSvg('map')}${esc(t('preOnMap'))}</button></div>`;
     if (poiGeo) h += `<p class="gmsg">${esc(t(poiGeo.k, poiGeo.p))}</p>`;
     if (pois.length && !full && !poiPick) h += `<p class="gmsg">${esc(t('poiTip'))}</p>`;
@@ -1250,6 +1251,18 @@
     box.innerHTML = h;
     proLockUi(box);
   }
+  function poiFind(v) {
+    const box = $('#poi .plist');
+    if (!box) return;
+    if (!norm(v.trim())) { box.innerHTML = ''; return; }
+    if (!pidx) { loadPlaces().then(() => { const q = $('#poi .pq'); if (pidx && q) poiFind(q.value); }); return; }
+    const ps = Places.search(pidx, v, I18N.lang, 6);
+    box.innerHTML = ps.length
+      ? ps.map(it => `<button type="button" class="sg pl" data-pa="place" data-place="${esc(it.id)}">${picon(it.c)}<b>${esc(Places.label(it, I18N.lang))}</b><span>${esc(t('cats')[it.c] || '')}</span></button>`).join('')
+      : `<div class="sg none">${t('noStop')}</div>`;
+  }
+  $('#poi').addEventListener('input', e => { if (e.target.classList.contains('pq')) poiFind(e.target.value); });
+  $('#poi').addEventListener('focusin', e => { if (e.target.classList.contains('pq')) loadPlaces().then(() => { const q = $('#poi .pq'); if (q) poiFind(q.value); }); });
   $('#poi').addEventListener('click', e => {
     const b = e.target.closest('[data-pa]');
     if (!b) return;
@@ -1265,6 +1278,16 @@
     }
     else if (a === 'add') { poiPick = { id: null }; poiEdit = poiMsg = null; if (prePick) { prePick = null; preShow(); } map.closePopup(); if (innerWidth <= 760) $('#map').scrollIntoView({ block: 'nearest' }); }
     else if (a === 'cancel') { poiPick = poiEdit = poiMsg = null; map.closePopup(); }
+    else if (a === 'place') {
+      const it = pidx && pidx.items.find(x => x.id === b.dataset.place);
+      if (it) {
+        const x = Places.poiFromPlace(it, I18N.lang, t('cats')[it.c]);
+        if (!Places.inArea([x.lat, x.lon])) poiGeo = { k: 'poiOutside' };
+        else if (pois.length >= Places.POI_MAX) poiGeo = { k: 'poiMax', p: { n: Places.POI_MAX } };
+        else if (Places.poiDup(pois, x)) poiGeo = { k: 'poiDup' };
+        else { poiPick = poiEdit = poiMsg = null; pois.push(Object.assign(x, { id: poiId(), ts: Date.now() })); return poiSave(x); }
+      }
+    }
     else if (!p) return;
     else if (a === 'go') { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 15)); poiPop(p); if (innerWidth <= 760) $('#map').scrollIntoView({ block: 'nearest' }); }
     else if (a === 'edit') { poiEdit = poiEdit === p.id ? null : p.id; poiPick = poiMsg = null; }
