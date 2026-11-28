@@ -44,6 +44,7 @@ Aktualizováno: 2026-11-19
 | BUG-005 | Veřejný build (bez `PRO_ENFORCE`): každé klepnutí otevře obrazovku PRO | ANDROID ONLY | P0 | REVIEW | – | 2026-11-18 |
 | UX-027 | Písmo Roboto místo Inter | SHARED | P3 | REVIEW | BUG-004 | 2026-11-14 |
 | UX-028 | Poloha při startu vyplní „Moje poloha“ do „Odkud“, klik na zastávku nebo pojmenované místo na mapě doplní „Kam“ | ANDROID ONLY | P3 | REVIEW | UX-023 | 2026-11-18 |
+| UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | WEB-004 | Nová patička webu (všechny stránky, na telefonu minimum) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | I18N-003 | Nové jazyky: maďarština, ukrajinština, rumunština, portugalština (pt-PT) | SHARED | P2 | REVIEW | I18N-002 | 2026-11-19 |
@@ -208,6 +209,13 @@ Aktualizováno: 2026-11-19
 - Kritéria:
   - [x] prohlížeč s mockem polohy (APP_VERSION): Tirana → „Moje poloha“; hledání Moje poloha → Yzberisht najde 4 spojení; klik na zastávku (i 10 px vedle) vyplní Kam a Moje poloha zůstane; klik u POI → název z `poi.json`, klik mimo → „Bod na mapě“; test `nearPlace` (53/53); Praha a odmítnutí → pole prázdné; `node --test` 52/52
   - [ ] APK v emulátoru (poloha v Tiraně) · [ ] telefon (uživatel) · [ ] tmavý režim
+
+### UX-029 Moje místa: zřetelná volba „Přidat místo“
+- Oblast: karta Moje místa · ANDROID ONLY (karta je jen v APK / PRO; hlášení uživatele 2026-11-28) · P3 · REVIEW
+- Popis: tlačítka „Moje aktuální poloha“ a „Vybrat na mapě“ pod seznamem nebyla nijak popsaná a při existujícím místě působila jako součást jeho řádku; tip o podržení prstu na mapě se ukazoval jen u prázdného seznamu. Nově nad tlačítky nadpis `poiAddHdr` („Přidat místo“) a pod nimi tip `poiTip` i při neprázdném seznamu (ne při plném limitu 100 a ne při výběru na mapě). Texty v 16 jazycích.
+- Kritéria:
+  - [x] testy · [x] prohlížeč, šířka telefonu: nadpis i tip se zobrazí, přeloží se
+  - [ ] APK · [ ] telefon (uživatel)
 
 ## Známé chyby a omezení
 
