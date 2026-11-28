@@ -1642,7 +1642,7 @@
     syncTheme();
     if (!feed) return;
     relabel();
-    if (baseTables && builtLang !== l) { setFeed(buildFeed(), source, false); return; }
+    if (baseTables && builtLang !== l) { setFeed(buildFeed(), source, false); geoShow(); for (const k of Object.keys(SEC)) if (SEC[k].open) secShow(k); return; }
     setAttr(); renderMeta(); renderExpiry(); geoShow(); preShow(); poiShow(); proShow(); if (SEC.fb.open) fbShow();
     if (mode === 'plan') showPlan(); else { const el = scr(), st = el.scrollTop; render(); el.scrollTop = st; }
   }

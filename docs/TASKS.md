@@ -213,10 +213,10 @@ Aktualizováno: 2026-11-19
 ### BUG-006 Popisky bodů se po změně jazyka nepřekládají
 - Oblast: plánovač · ANDROID ONLY (bod na mapě a poloha jen v APK, navazuje na UX-028; hlášení uživatele 2026-11-25) · P2 · REVIEW
 - Příčina: text `preMapPt` / `geoBtn` se uložil přeložený v okamžiku výběru (pole Odkud/Kam, položky `k: 'map'` / `'gps'` v oblíbených místech a trasách v `localStorage`) a po přepnutí jazyka zůstal v původním jazyce. Klíče existují ve všech 16 jazycích.
-- Řešení: `I18N.same(klíč, text)` pozná text v kterémkoli jazyce; `plbl()` ho při zobrazení oblíbených míst a tras přeloží do aktuálního jazyka, `relabel()` v `applyLang()` přepíše popisek v polích a plánu na místě. Uložená data se nemění. Pojmenovaná místa (název z mapy, `poi.json`, zastávka) se nepřekládají.
+- Řešení: `I18N.same(klíč, text)` pozná text v kterémkoli jazyce; `plbl()` ho při zobrazení oblíbených míst a tras přeloží do aktuálního jazyka, `relabel()` v `applyLang()` přepíše popisek v polích a plánu na místě. Uložená data se nemění. Pojmenovaná místa (název z mapy, `poi.json`, zastávka) se nepřekládají. Druhá příčina: po přepnutí jazyka `applyLang()` při přestavbě dat (`setFeed`) končilo bez obnovení otevřených karet (Oblíbené zastávky, trasy, místa, PRO, zpětná vazba), takže jejich nadpis i řádky zůstaly ve starém jazyce; teď se otevřené karty po přestavbě překreslí.
 - Kritéria:
   - [x] testy 54/54 (nový: `same` pro všech 16 jazyků)
-  - [ ] prohlížeč: vybrat bod na mapě, přepnout jazyk, pole i oblíbená místa se přeloží · [ ] APK · [ ] telefon (uživatel)
+  - [x] prohlížeč: otevřená karta Oblíbené zastávky cs → en → sq, nadpis i „Bod na mapě“ se přeloží; pole „Moje poloha“ se přeloží · [ ] APK · [ ] telefon (uživatel)
 
 ## Známé chyby a omezení
 
