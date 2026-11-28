@@ -1153,7 +1153,8 @@
   const poiId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const poiEnd = (p, which) => ptEnd('@poi-' + p.id, p.n, [p.lat, p.lon], which);
   const poiList = v => GEO && proOk() && v ? pois.filter(p => Places.poiHit(p, v)).slice(0, 5) : [];
-  const poiRow = (p, act) => `<button type="button" class="sg pl poi ${act ? 'act' : ''}" data-poi="${esc(p.id)}"><i class="si"><span class="pldot"></span></i><b>${esc(p.n)}</b><span>${esc(p.d || t('poiLbl'))}</span></button>`;
+  const poiDesc = p => p.d || (p.c && t('cats')[p.c]) || t('poiLbl');
+  const poiRow = (p, act) => `<button type="button" class="sg pl poi ${act ? 'act' : ''}" data-poi="${esc(p.id)}"><i class="si"><span class="pldot"></span></i><b>${esc(p.n)}</b><span>${esc(poiDesc(p))}</span></button>`;
   const pkSync = () => { pkNote.hidden = !prePick && !poiPick; pkNote.textContent = t(poiPick ? 'poiPickHint' : 'prePickHint'); };
   const poiLayer = L.layerGroup().addTo(map);
   function poiSave(x) {
@@ -1182,7 +1183,7 @@
   function poiPop(p) {
     const el = document.createElement('div');
     el.className = 'gpop gmenu';
-    el.innerHTML = `<b><i class="gm-red">${icSvg('map-pin')}</i>${esc(p.n)}</b><span>${esc(p.d || t('poiLbl'))}</span>${gmRow('from', 'map-pin', t('mapFrom'))}${gmRow('to', 'flag', t('mapTo'))}${gmRow('edit', 'pencil', t('poiEdit'))}`;
+    el.innerHTML = `<b><i class="gm-red">${icSvg('map-pin')}</i>${esc(p.n)}</b><span>${esc(poiDesc(p))}</span>${gmRow('from', 'map-pin', t('mapFrom'))}${gmRow('to', 'flag', t('mapTo'))}${gmRow('edit', 'pencil', t('poiEdit'))}`;
     const pop = L.popup({ offset: [0, -4], autoPanPaddingTopLeft: [72, 16], autoPanPaddingBottomRight: [72, 56] }).setLatLng([p.lat, p.lon]).setContent(el).openOn(map);
     el.addEventListener('click', ev => {
       const b = ev.target.closest('[data-w]');
@@ -1232,7 +1233,7 @@
     if (!SEC.poi.open) { box.innerHTML = ''; return; }
     let h = pois.length ? '' : `<p class="gmsg plempty">${esc(t('poiEmpty'))}</p>`;
     for (const p of pois) {
-      h += `<div class="plrow"><button type="button" class="plgo poi" data-pa="go" data-id="${esc(p.id)}"><span class="pldot" aria-hidden="true"></span><span class="pltx"><b>${esc(p.n)}</b><span>${esc(p.d || t('poiLbl'))}</span></span></button>${plBtns('data-id', esc(p.id), true)}</div>`;
+      h += `<div class="plrow"><button type="button" class="plgo poi" data-pa="go" data-id="${esc(p.id)}"><span class="pldot" aria-hidden="true"></span><span class="pltx"><b>${esc(p.n)}</b><span>${esc(poiDesc(p))}</span></span></button>${plBtns('data-id', esc(p.id), true)}</div>`;
       if (poiDel === p.id) h += plConf('data-id', esc(p.id));
       if (poiEdit === p.id) {
         h += `<div class="pedit"><input class="pname" data-f="n" maxlength="40" value="${esc(p.n)}" placeholder="${esc(t('poiName'))}" aria-label="${esc(t('poiName'))}"><input class="pname pdesc" data-f="d" maxlength="200" value="${esc(p.d)}" placeholder="${esc(t('poiDesc'))}" aria-label="${esc(t('poiDesc'))}">${poiMsg ? `<p class="gmsg">${esc(t(poiMsg))}</p>` : ''}<div class="grow"><button type="button" class="btn sm" data-pa="save" data-id="${esc(p.id)}">${esc(t('preSave'))}</button><button type="button" class="btn sm" data-pa="move" data-id="${esc(p.id)}">${esc(t('poiMove'))}</button><button type="button" class="btn sm" data-pa="cancel">${esc(t('preCancel'))}</button></div></div>`;
@@ -1281,7 +1282,7 @@
     else if (a === 'place') {
       const it = pidx && pidx.items.find(x => x.id === b.dataset.place);
       if (it) {
-        const x = Places.poiFromPlace(it, I18N.lang, t('cats')[it.c]);
+        const x = Places.poiFromPlace(it, I18N.lang);
         if (!Places.inArea([x.lat, x.lon])) poiGeo = { k: 'poiOutside' };
         else if (pois.length >= Places.POI_MAX) poiGeo = { k: 'poiMax', p: { n: Places.POI_MAX } };
         else if (Places.poiDup(pois, x)) poiGeo = { k: 'poiDup' };

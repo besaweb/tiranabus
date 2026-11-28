@@ -220,7 +220,7 @@ Aktualizováno: 2026-11-19
 
 ### UX-030 Moje místa: přidání místa vyhledáním v POI
 - Oblast: karta Moje místa · ANDROID ONLY (navazuje na UX-029; zadání uživatele 2026-11-28) · P3 · REVIEW
-- Popis: pod nadpisem „Přidat místo“ je vyhledávací pole `poiFind`; výsledky z `data/poi.json` (`Places.search`, index se načte při prvním hledání). Klepnutí na výsledek uloží místo s názvem z POI (ořez 40 znaků), popisem = název kategorie a souřadnicemi středu (`Places.poiFromPlace`). Hlídá se oblast Tirany, limit 100 a duplicita (`Places.poiDup`: stejný název a do 30 m) s hláškou `poiDup`. Uložené místo se dál chová jako ostatní (přejmenovat, přesunout, smazat, použít v Odkud/Kam). Texty ve 16 jazycích. Větev je nad UX-029.
+- Popis: pod nadpisem „Přidat místo“ je vyhledávací pole `poiFind`; výsledky z `data/poi.json` (`Places.search`, index se načte při prvním hledání). Klepnutí na výsledek uloží místo s názvem z POI (ořez 40 znaků), popisem = název kategorie a souřadnicemi středu (`Places.poiFromPlace`). Hlídá se oblast Tirany, limit 100 a duplicita (`Places.poiDup`: stejný název a do 30 m) s hláškou `poiDup`. Kategorie se neukládá jako text, ale jako klíč `c` (`Places.pois` ho ověřuje), popis `d` zůstává prázdný a kategorie se zobrazuje v aktuálním jazyce (`poiDesc`); místa uložená v testovacích buildech s textem v `d` je třeba smazat a přidat znovu. Uložené místo se dál chová jako ostatní (přejmenovat, přesunout, smazat, použít v Odkud/Kam). Texty ve 16 jazycích. Větev je nad UX-029.
 - Kritéria:
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice

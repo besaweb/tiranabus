@@ -266,9 +266,9 @@ const Places = (() => {
     return [...best.values()].sort((a, b) => a.d - b.d).slice(0, n);
   }
 
-  function poiFromPlace(it, lang, cat) {
+  function poiFromPlace(it, lang) {
     const c = center(it);
-    return { n: label(it, lang).trim().slice(0, 40), d: String(cat || '').slice(0, 200), lat: c[0], lon: c[1] };
+    return { n: label(it, lang).trim().slice(0, 40), c: it.c, d: '', lat: c[0], lon: c[1] };
   }
   function poiDup(list, x, max = 30) {
     const n = norm(x.n);
@@ -351,7 +351,9 @@ const Places = (() => {
       const n = typeof p.n === 'string' ? p.n.trim().slice(0, 40) : '', pt = [+p.lat, +p.lon];
       if (!n || !inArea(pt)) continue;
       ids.add(p.id);
-      out.push({ id: p.id, n, d: typeof p.d === 'string' ? p.d.trim().slice(0, 200) : '', lat: pt[0], lon: pt[1], ts: +p.ts || 0 });
+      const x = { id: p.id, n, d: typeof p.d === 'string' ? p.d.trim().slice(0, 200) : '', lat: pt[0], lon: pt[1], ts: +p.ts || 0 };
+      if (typeof p.c === 'string' && /^[a-z]{2,10}$/.test(p.c)) x.c = p.c;
+      out.push(x);
       if (out.length >= POI_MAX) break;
     }
     return out;

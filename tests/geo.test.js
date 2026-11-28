@@ -64,9 +64,12 @@ test('nearPlace: nejbližší místo do limitu, ulice s přirážkou, mimo limit
 
 test('poiFromPlace a poiDup: uložení místa z POI, duplicita podle názvu a vzdálenosti', () => {
   const it = { id: 'p0', n: 'Kavárna U Mostu s velmi dlouhým názvem, který se ořízne na čtyřicet znaků', c: 'food', t: {}, pts: [[41.3276, 19.8188]] };
-  const x = Places.poiFromPlace(it, 'cs', 'Jídlo');
+  const x = Places.poiFromPlace(it, 'cs');
   assert.equal(x.n.length, 40);
-  assert.equal(x.d, 'Jídlo');
+  assert.equal(x.d, '');
+  assert.equal(x.c, 'food');
+  assert.equal(Places.pois([{ id: 'a1', n: 'X', lat: 41.33, lon: 19.82, c: 'fun' }])[0].c, 'fun');
+  assert.equal(Places.pois([{ id: 'a2', n: 'X', lat: 41.33, lon: 19.82, c: '<b>' }])[0].c, undefined);
   assert.deepEqual([x.lat, x.lon], [41.3276, 19.8188]);
   assert.equal(Places.poiDup([{ n: x.n, lat: 41.32761, lon: 19.81881 }], x), true);
   assert.equal(Places.poiDup([{ n: x.n.toUpperCase(), lat: 41.3276, lon: 19.8188 }], x), true);
