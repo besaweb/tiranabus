@@ -45,6 +45,8 @@ Aktualizováno: 2026-11-19
 | UX-027 | Písmo Roboto místo Inter | SHARED | P3 | REVIEW | BUG-004 | 2026-11-14 |
 | UX-028 | Poloha při startu vyplní „Moje poloha“ do „Odkud“, klik na zastávku nebo pojmenované místo na mapě doplní „Kam“ | ANDROID ONLY | P3 | REVIEW | UX-023 | 2026-11-18 |
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
+| UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
+| UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | WEB-004 | Nová patička webu (všechny stránky, na telefonu minimum) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | I18N-003 | Nové jazyky: maďarština, ukrajinština, rumunština, portugalština (pt-PT) | SHARED | P2 | REVIEW | I18N-002 | 2026-11-19 |
@@ -217,6 +219,19 @@ Aktualizováno: 2026-11-19
 - Kritéria:
   - [x] testy 54/54 (nový: `same` pro všech 16 jazyků)
   - [x] prohlížeč: otevřená karta Oblíbené zastávky cs → en → sq, nadpis i „Bod na mapě“ se přeloží; pole „Moje poloha“ se přeloží · [ ] APK · [ ] telefon (uživatel)
+### UX-029 Moje místa: zřetelná volba „Přidat místo“
+- Oblast: karta Moje místa · ANDROID ONLY (karta je jen v APK / PRO; hlášení uživatele 2026-11-28) · P3 · REVIEW
+- Popis: tlačítka „Moje aktuální poloha“ a „Vybrat na mapě“ pod seznamem nebyla nijak popsaná a při existujícím místě působila jako součást jeho řádku; tip o podržení prstu na mapě se ukazoval jen u prázdného seznamu. Nově nad tlačítky nadpis `poiAddHdr` („Přidat místo“) a pod nimi tip `poiTip` i při neprázdném seznamu (ne při plném limitu 100 a ne při výběru na mapě). Texty v 16 jazycích.
+- Kritéria:
+  - [x] testy · [x] prohlížeč, šířka telefonu: nadpis i tip se zobrazí, přeloží se
+  - [ ] APK · [ ] telefon (uživatel)
+
+### UX-030 Moje místa: přidání místa vyhledáním v POI
+- Oblast: karta Moje místa · ANDROID ONLY (navazuje na UX-029; zadání uživatele 2026-11-28) · P3 · REVIEW
+- Popis: pod nadpisem „Přidat místo“ je vyhledávací pole `poiFind`; výsledky z `data/poi.json` (`Places.search`, index se načte při prvním hledání). Klepnutí na výsledek uloží místo s názvem z POI (ořez 40 znaků), popisem = název kategorie a souřadnicemi středu (`Places.poiFromPlace`). Hlídá se oblast Tirany, limit 100 a duplicita (`Places.poiDup`: stejný název a do 30 m) s hláškou `poiDup`. Kategorie se neukládá jako text, ale jako klíč `c` (`Places.pois` ho ověřuje), popis `d` zůstává prázdný a kategorie se zobrazuje v aktuálním jazyce (`poiDesc`); místa uložená v testovacích buildech s textem v `d` je třeba smazat a přidat znovu. Uložené místo se dál chová jako ostatní (přejmenovat, přesunout, smazat, použít v Odkud/Kam). Texty ve 16 jazycích. Větev je nad UX-029.
+- Kritéria:
+  - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
+  - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
 
 ## Známé chyby a omezení
 
