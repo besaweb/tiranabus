@@ -1240,8 +1240,10 @@
       if (poiPick && poiPick.id === p.id) h += `<p class="gmsg">${esc(t('poiPickHint'))} <button type="button" class="btn sm" data-pa="cancel">${esc(t('preCancel'))}</button></p>`;
     }
     const full = pois.length >= Places.POI_MAX;
+    if (!full) h += `<p class="plsubh">${esc(t('poiAddHdr'))}</p>`;
     h += `<div class="pact"><button type="button" class="btn sm pgps" data-pa="gps" ${full ? 'disabled' : ''}>${uiSvg('locate')}${esc(t('preHere'))}</button><button type="button" class="btn sm pmap" data-pa="add" ${full ? 'disabled' : ''}>${uiSvg('map')}${esc(t('preOnMap'))}</button></div>`;
     if (poiGeo) h += `<p class="gmsg">${esc(t(poiGeo.k, poiGeo.p))}</p>`;
+    if (pois.length && !full && !poiPick) h += `<p class="gmsg">${esc(t('poiTip'))}</p>`;
     if (full) h += `<p class="gmsg">${esc(t('poiMax', { n: Places.POI_MAX }))}</p>`;
     if (poiPick && !poiPick.id) h += `<p class="gmsg">${esc(t('poiPickHint'))} <button type="button" class="btn sm" data-pa="cancel">${esc(t('preCancel'))}</button></p>`;
     h += plBack('poi');

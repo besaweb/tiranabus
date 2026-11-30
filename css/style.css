@@ -672,6 +672,7 @@ header {
 .plist:empty { display: none; }
 @media (max-width: 760px) { .sgpad .side { padding-bottom: 70vh; } }
 .pact + .gmsg { margin-top: 8px; }
+.plsubh { margin: 10px 0 -2px; font-size: 13px; font-weight: 600; color: var(--muted); }
 
 .jhead .rtstar { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); cursor: pointer; flex: none; }
 .jhead .rtstar svg { width: 20px; height: 20px; }
