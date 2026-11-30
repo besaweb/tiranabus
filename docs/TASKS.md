@@ -44,6 +44,7 @@ Aktualizováno: 2026-11-19
 | BUG-005 | Veřejný build (bez `PRO_ENFORCE`): každé klepnutí otevře obrazovku PRO | ANDROID ONLY | P0 | REVIEW | – | 2026-11-18 |
 | UX-027 | Písmo Roboto místo Inter | SHARED | P3 | REVIEW | BUG-004 | 2026-11-14 |
 | UX-028 | Poloha při startu vyplní „Moje poloha“ do „Odkud“, klik na zastávku nebo pojmenované místo na mapě doplní „Kam“ | ANDROID ONLY | P3 | REVIEW | UX-023 | 2026-11-18 |
+| BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
@@ -211,6 +212,13 @@ Aktualizováno: 2026-11-19
   - [x] prohlížeč s mockem polohy (APP_VERSION): Tirana → „Moje poloha“; hledání Moje poloha → Yzberisht najde 4 spojení; klik na zastávku (i 10 px vedle) vyplní Kam a Moje poloha zůstane; klik u POI → název z `poi.json`, klik mimo → „Bod na mapě“; test `nearPlace` (53/53); Praha a odmítnutí → pole prázdné; `node --test` 52/52
   - [ ] APK v emulátoru (poloha v Tiraně) · [ ] telefon (uživatel) · [ ] tmavý režim
 
+### BUG-006 Popisky bodů se po změně jazyka nepřekládají
+- Oblast: plánovač · ANDROID ONLY (bod na mapě a poloha jen v APK, navazuje na UX-028; hlášení uživatele 2026-11-25) · P2 · REVIEW
+- Příčina: text `preMapPt` / `geoBtn` se uložil přeložený v okamžiku výběru (pole Odkud/Kam, položky `k: 'map'` / `'gps'` v oblíbených místech a trasách v `localStorage`) a po přepnutí jazyka zůstal v původním jazyce. Klíče existují ve všech 16 jazycích.
+- Řešení: `I18N.same(klíč, text)` pozná text v kterémkoli jazyce; `plbl()` ho při zobrazení oblíbených míst a tras přeloží do aktuálního jazyka, `relabel()` v `applyLang()` přepíše popisek v polích a plánu na místě. Uložená data se nemění. Pojmenovaná místa (název z mapy, `poi.json`, zastávka) se nepřekládají. Druhá příčina: po přepnutí jazyka `applyLang()` při přestavbě dat (`setFeed`) končilo bez obnovení otevřených karet (Oblíbené zastávky, trasy, místa, PRO, zpětná vazba), takže jejich nadpis i řádky zůstaly ve starém jazyce; teď se otevřené karty po přestavbě překreslí.
+- Kritéria:
+  - [x] testy 54/54 (nový: `same` pro všech 16 jazyků)
+  - [x] prohlížeč: otevřená karta Oblíbené zastávky cs → en → sq, nadpis i „Bod na mapě“ se přeloží; pole „Moje poloha“ se přeloží · [ ] APK · [ ] telefon (uživatel)
 ### UX-029 Moje místa: zřetelná volba „Přidat místo“
 - Oblast: karta Moje místa · ANDROID ONLY (karta je jen v APK / PRO; hlášení uživatele 2026-11-28) · P3 · REVIEW
 - Popis: tlačítka „Moje aktuální poloha“ a „Vybrat na mapě“ pod seznamem nebyla nijak popsaná a při existujícím místě působila jako součást jeho řádku; tip o podržení prstu na mapě se ukazoval jen u prázdného seznamu. Nově nad tlačítky nadpis `poiAddHdr` („Přidat místo“) a pod nimi tip `poiTip` i při neprázdném seznamu (ne při plném limitu 100 a ne při výběru na mapě). Texty v 16 jazycích.
