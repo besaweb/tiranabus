@@ -48,6 +48,7 @@ Aktualizováno: 2026-12-01
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | WEB-008 | Bez hlášky „Jízdní řády brzy skončí“ (banner `#expiry`) | SHARED | P3 | REVIEW | – | 2026-12-01 |
+| WEB-009 | Nasazení na FTP jen ze souborů sledovaných v gitu (`deploy-ftp.sh`) | WEB | P2 | REVIEW | – | 2026-12-01 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | WEB-004 | Nová patička webu (všechny stránky, na telefonu minimum) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | I18N-003 | Nové jazyky: maďarština, ukrajinština, rumunština, portugalština (pt-PT) | SHARED | P2 | REVIEW | I18N-002 | 2026-11-19 |
@@ -240,6 +241,14 @@ Aktualizováno: 2026-12-01
 - Kritéria:
   - [x] testy 55/55 · [x] prohlížeč (web, `python -m http.server`) s posunutými hodinami: 2026-12-01 bez banneru (před změnou ukazoval „zbývá 30 dní“), 2027-01-10 „skončila“, 2025-12-01 „platí až od“, 2026-06-15 bez banneru
   - [ ] APK · [ ] telefon (uživatel)
+
+### WEB-009 Nasazení na FTP jen ze souborů sledovaných v gitu
+- Oblast: `deploy-ftp.sh` · WEB ONLY (FTP hosting tiranabus.al, APK se staví z jiné cesty; zadání uživatele 2026-12-01) · P2 · REVIEW
+- Příčina: skript kopíroval pracovní adresář (`cp -r … img`), takže se nahrály i nesledované soubory ze složky `img/` (`Photos-1-001.zip`, `img/screenshots/*.jpg`, 2,9 MB). Šest z nich bylo veřejně dostupných a spolu s tím, že skript starší soubory nemaže, zaplnily hosting (`curl: (70) Exceeded storage allocation`), přitom skript hlásil „Hotovo“. Nesledované soubory ze serveru smazány ručně 2026-12-01.
+- Řešení: staging jen z `git ls-files -z -- <seznam souborů a složek> | xargs -0 cp --parents -t "$S"`. Guardy (větev `main`, čistý strom, shoda s `origin/main`) beze změny, seznam nasazovaných cest se nezměnil. Zbývá: skript pořád nehlídá chybový kód `curl` při vícenásobném nahrání (při chybě jednoho souboru napíše „Hotovo“).
+- Kritéria:
+  - [x] `bash -n` · [x] porovnání stagingu na hlavní složce s nesledovanými soubory: stará verze 43 souborů, nová 35, rozdíl přesně `img/Photos-1-001.zip` a `img/screenshots/` (8 souborů), ostatní shodné bajt po bajtu
+  - [ ] skutečné nasazení z `main` po sloučení (kontrola velikostí proti `https://tiranabus.al/`) · [ ] kontrola volného místa na hostingu (uživatel)
 
 ## Známé chyby a omezení
 

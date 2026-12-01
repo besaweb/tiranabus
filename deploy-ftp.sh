@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nahraje web na FTP (tiranabus.al). Údaje v .ftp.env (není v gitu). Spouštět z Git Bash v kořeni projektu.
+# Nahraje web na FTP (tiranabus.al). Údaje v .ftp.env (není v gitu). Spouštět z Git Bash v kořeni projektu. Nahrává jen soubory sledované v gitu.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ "$(git rev-parse --abbrev-ref HEAD)" = main ] || { echo "Odmítnuto: nasazuje se jen z větve main (jsi na $(git rev-parse --abbrev-ref HEAD))."; exit 1; }
@@ -13,7 +13,7 @@ V=$(git rev-parse --short=8 HEAD)
 S=$(mktemp -d)
 trap 'rm -rf "$S"' EXIT
 
-cp -r index.html tickets.html privacy.html contact.html contact.php feedback.php 404.html robots.txt sitemap.xml .htaccess favicon.ico css js data img "$S/"
+git ls-files -z -- index.html tickets.html privacy.html contact.html contact.php feedback.php 404.html robots.txt sitemap.xml .htaccess favicon.ico css js data img | xargs -0 cp --parents -t "$S"
 sed -i -E "s#((src|href)=\"(css|js)/[^\"?]+\.(js|css))\"#\1?v=$V\"#g" "$S/index.html" "$S/tickets.html" "$S/privacy.html" "$S/contact.html"
 if ! curl -fsSL --retry 3 -o "$S/gtfs.zip" https://github.com/besaweb/tiranabus/releases/download/tirana-latest/gtfs.zip; then
   cp gtfs.zip "$S/gtfs.zip"
