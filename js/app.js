@@ -237,7 +237,7 @@
   function renderExpiry() {
     const el = $('#expiry'), v = GTFS.validity(feed, GTFS.clock(feed.tz).ymd);
     const d = v.days, p = { d: fmtDate(v.state === 'future' ? feed.from : feed.to), n: d, u: d != null ? pl('uDay', d) : '' };
-    const msg = demoMode || v.state === 'ok' ? '' : v.state === 'expired' ? t('expExpired', p) : v.state === 'future' ? t('expFuture', p) : t(d ? 'expSoon' : 'expSoon0', p);
+    const msg = demoMode ? '' : v.state === 'expired' ? t('expExpired', p) : v.state === 'future' ? t('expFuture', p) : '';
     el.innerHTML = msg;
     el.hidden = !msg;
   }
