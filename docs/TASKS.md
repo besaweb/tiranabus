@@ -1,6 +1,6 @@
 # Tasks – Tirana Bus
 
-Aktualizováno: 2026-11-19
+Aktualizováno: 2026-12-01
 
 **Pravidla:** ID `PREFIX-NNN` se nikdy nepoužije znovu (prefixy CORE, WEB, AND, GTFS, POI, MAP, DATA, I18N, UX, SEO, MKT, BUG, TEST, DOC, FB). Priority P0 kritická – P3 nízká. Stavy BACKLOG → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED vždy s důvodem. Platforma SHARED / WEB / ANDROID (WEB/ANDROID se zdůvodněním). SHARED je DONE až s ☑ u obou platforem. DONE = splněná kritéria + testy + dokumentace; pak přesun do Archivu. Před založením hledat podobný úkol.
 
@@ -47,6 +47,7 @@ Aktualizováno: 2026-11-19
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
+| WEB-008 | Bez hlášky „Jízdní řády brzy skončí“ (banner `#expiry`) | SHARED | P3 | REVIEW | – | 2026-12-01 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | WEB-004 | Nová patička webu (všechny stránky, na telefonu minimum) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | I18N-003 | Nové jazyky: maďarština, ukrajinština, rumunština, portugalština (pt-PT) | SHARED | P2 | REVIEW | I18N-002 | 2026-11-19 |
@@ -232,6 +233,13 @@ Aktualizováno: 2026-11-19
 - Kritéria:
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
+
+### WEB-008 Bez hlášky „Jízdní řády brzy skončí“
+- Oblast: banner `#expiry`, `renderExpiry()` v `app.js` · SHARED (společný kód, mizí na webu i v APK; zadání uživatele 2026-12-01) · P3 · REVIEW
+- Popis: banner o brzkém konci platnosti jízdních řádů (posledních 30 dní, `GTFS.validity` stav `soon`) se nezobrazuje. Klíče `expSoon` a `expSoon0` smazané ze 16 jazyků. Zůstávají hlášky „Platnost jízdních řádů skončila“ (`expExpired`) a „Jízdní řády platí až od“ (`expFuture`) a `GTFS.validity` (stav `soon` se dál počítá, jen se nezobrazuje). Změna nenahrazuje GTFS-001 (feed 2027 zůstává BLOCKED, současný končí 31. 12. 2026). Rozhodnutí D-044.
+- Kritéria:
+  - [x] testy 55/55 · [x] prohlížeč (web, `python -m http.server`) s posunutými hodinami: 2026-12-01 bez banneru (před změnou ukazoval „zbývá 30 dní“), 2027-01-10 „skončila“, 2025-12-01 „platí až od“, 2026-06-15 bez banneru
+  - [ ] APK · [ ] telefon (uživatel)
 
 ## Známé chyby a omezení
 
