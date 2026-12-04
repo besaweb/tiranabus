@@ -237,7 +237,7 @@ Aktualizováno: 2026-12-01
 
 ### WEB-010 Stránka pro testery Androidu
 - Oblast: `testers.html`, `js/testers.js`, `privacy.html` · WEB (jen FTP, stejně jako `contact.html`; zadání uživatele 2026-12-04) · P2 · REVIEW
-- Popis: samostatná stránka (`noindex`, mimo menu) pro zájemce o uzavřený test aplikace v Google Play: jméno, příjmení, e-mail spojený s Google Play účtem, souhlas se zpracováním; odeslání přes `contact.php` (zpráva dorazí na tiranabus@besaweb.al, předmět „Android tester: <jméno>“). Pod formulářem postup testu (14 dní, neodinstalovat) a co zkoušet. Jen angličtina a albánština (texty ve `js/testers.js`, ne v `i18n.js`; D-045), přepínač EN/SQ, výchozí podle jazyka prohlížeče. `privacy.html` doplněna o odstavec Android testers (en, cs). `deploy-ftp.sh` nahrává `testers.html`.
+- Popis: samostatná stránka (`noindex`, mimo menu) pro zájemce o uzavřený test aplikace v Google Play: jméno, příjmení, e-mail spojený s Google Play účtem, souhlas se zpracováním; odeslání přes `contact.php` (zpráva dorazí na tiranabus@besaweb.al, předmět „Android tester: <jméno>“). Pod formulářem postup testu (14 dní, neodinstalovat), co zkoušet a tlačítko „Napište nám“ na `contact.html` pro zpětnou vazbu. Jen angličtina a albánština (texty ve `js/testers.js`, ne v `i18n.js`; D-045), přepínač EN/SQ, výchozí podle jazyka prohlížeče. `privacy.html` doplněna o odstavec Android testers (en, cs). `deploy-ftp.sh` nahrává `testers.html`.
 - Kritéria:
   - [x] testy · [ ] prohlížeč (světlý/tmavý, telefon) · [ ] odeslání ověřeno na produkčním hostingu po nasazení (příchod e-mailu s poli)
   - [ ] albánský text zkontroluje rodilý mluvčí (I18N-002)

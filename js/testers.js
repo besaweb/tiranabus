@@ -21,7 +21,8 @@
       tryH: 'What to try',
       try: ['Plan a trip from A to B (a stop, a place or an address).', 'Open a line and a stop on the map and check the departures.', 'Switch the language and the dark mode.', 'Use the app without internet (airplane mode).', 'Favourite routes (the star at a connection) and your own places Home, Work, School.'],
       fbH: 'Feedback',
-      fb: 'Write anything that seems wrong (a bug, slow, unclear, missing) as feedback on the app page in Google Play, or to tiranabus@besaweb.al. A screenshot, your phone model and Android version help.',
+      fb: 'Write anything that seems wrong (a bug, slow, unclear, missing) as feedback on the app page in Google Play, or with the button below. A screenshot, your phone model and Android version help.',
+      fbLink: 'Write us feedback',
       note: 'Tirana Bus is an independent app by BesaWeb. It is not an official app of the Municipality of Tirana or of any transport operator. The app is being tested and may contain bugs.',
       subject: 'Android tester'
     },
@@ -46,7 +47,8 @@
       tryH: 'Çfarë të provoni',
       try: ['Planifikoni një udhëtim nga A në B (stacion, vend ose adresë).', 'Hapni një linjë dhe një stacion në hartë dhe shikoni nisjet.', 'Ndryshoni gjuhën dhe modalitetin e errët.', 'Përdoreni aplikacionin pa internet (modaliteti i aeroplanit).', 'Rrugët e preferuara (ylli te lidhja) dhe vendet tuaja Shtëpia, Puna, Shkolla.'],
       fbH: 'Komente',
-      fb: 'Shkruani çdo gjë që duket e gabuar (gabim, ngadalë, e paqartë, mungon) si koment në faqen e aplikacionit në Google Play, ose te tiranabus@besaweb.al. Ndihmon një pamje ekrani, modeli i telefonit dhe versioni i Android.',
+      fb: 'Shkruani çdo gjë që duket e gabuar (gabim, ngadalë, e paqartë, mungon) si koment në faqen e aplikacionit në Google Play, ose me butonin më poshtë. Ndihmon një pamje ekrani, modeli i telefonit dhe versioni i Android.',
+      fbLink: 'Na shkruani komente',
       note: 'Tirana Bus është një aplikacion i pavarur nga BesaWeb. Nuk është aplikacion zyrtar i Bashkisë së Tiranës apo i ndonjë operatori transporti. Aplikacioni është në testim dhe mund të ketë gabime.',
       subject: 'Android tester'
     }
