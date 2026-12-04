@@ -94,3 +94,10 @@ h1 .badge { font-size: .8em; }
 .send { justify-self: start; border: 0; margin: 0; cursor: pointer; font: 700 15px var(--ui); }
 .send:disabled { opacity: .6; cursor: default; }
 @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+.langs { display: flex; gap: 8px; margin: 0 0 14px; }
+.langs button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--fg); font: 500 13px var(--ui); cursor: pointer; }
+.langs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chk { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--fg); }
+.chk input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+.card ol { margin: 0 0 10px; padding-left: 22px; }
+.card ol li { margin-bottom: 6px; }

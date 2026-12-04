@@ -47,6 +47,7 @@ Aktualizováno: 2026-12-01
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
+| WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
 | WEB-008 | Bez hlášky „Jízdní řády brzy skončí“ (banner `#expiry`) | SHARED | P3 | REVIEW | – | 2026-12-01 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
 | WEB-004 | Nová patička webu (všechny stránky, na telefonu minimum) | WEB | P3 | REVIEW | – | 2026-11-15 |
@@ -233,6 +234,15 @@ Aktualizováno: 2026-12-01
 - Kritéria:
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
+
+### WEB-010 Stránka pro testery Androidu
+- Oblast: `testers.html`, `js/testers.js`, `privacy.html` · WEB (jen FTP, stejně jako `contact.html`; zadání uživatele 2026-12-04) · P2 · REVIEW
+- Popis: samostatná stránka (`noindex`, mimo menu) pro zájemce o uzavřený test aplikace v Google Play: jméno, příjmení, e-mail spojený s Google Play účtem, souhlas se zpracováním; odeslání přes `contact.php` (zpráva dorazí na tiranabus@besaweb.al, předmět „Android tester: <jméno>“). Pod formulářem postup testu (14 dní, neodinstalovat) a co zkoušet. Jen angličtina a albánština (texty ve `js/testers.js`, ne v `i18n.js`; D-045), přepínač EN/SQ, výchozí podle jazyka prohlížeče. `privacy.html` doplněna o odstavec Android testers (en, cs). `deploy-ftp.sh` nahrává `testers.html`.
+- Kritéria:
+  - [x] testy · [ ] prohlížeč (světlý/tmavý, telefon) · [ ] odeslání ověřeno na produkčním hostingu po nasazení (příchod e-mailu s poli)
+  - [ ] albánský text zkontroluje rodilý mluvčí (I18N-002)
+  - [ ] doplnit dobu uchování údajů (teď „po skončení testování“) a odkaz pro připojení k testu se na stránku nedává, posílá se e-mailem
+- Poznámky: `contact.php` zůstává beze změny (pole `name`, `email`, `subject`, `message`); limit 5 odeslání za hodinu z jedné IP. Lokálně není PHP, serverová část se ověří až po nasazení.
 
 ### WEB-008 Bez hlášky „Jízdní řády brzy skončí“
 - Oblast: banner `#expiry`, `renderExpiry()` v `app.js` · SHARED (společný kód, mizí na webu i v APK; zadání uživatele 2026-12-01) · P3 · REVIEW
