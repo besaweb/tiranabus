@@ -403,7 +403,8 @@ header {
 .gplay .kofi { display: block; width: 50%; max-width: 170px; margin: 12px auto 4px; }
 .gplay .kofi img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .gplay a:hover img { filter: brightness(1.05); }
-.gplay .testbtn { display: inline-block; margin: 8px 0 4px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; text-decoration: none; }
+.gplay .testtxt { white-space: pre-line; }
+.gplay .testbtn { display: block; width: max-content; margin: 10px auto 4px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; text-decoration: none; }
 .gplay .testbtn:hover { filter: brightness(1.08); }
 .gplay .testimg { display: block; width: 100%; max-width: 362px; height: auto; margin: 12px 0 4px; border-radius: 14px; }
 .gprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
