@@ -11,6 +11,7 @@ index.html, tickets.html, privacy.html, css/, js/, data/, img/   ← SHARED zdro
         ├── web:     pages.yml (GitHub Pages) / deploy-ftp.sh (tiranabus.al)
         │            + tools/build-pages.js (SEO stránky, sitemap)       ← WEB ONLY
         │            + contact.html, contact.php, js/contact.js (formulář; jen FTP) ← WEB ONLY
+        │            + testers.html, js/testers.js (přihláška testerů Androidu, odesílá přes contact.php; jen FTP) ← WEB ONLY
         └── android: android/ (Gradle) → APK / AAB                              ← ANDROID ONLY doplňky
                      menu.js/css, validity.*, boot-extra.html, splash, MapLibre + mbtiles, MainActivity.java
 ```
@@ -63,6 +64,7 @@ Pořadí skriptů v `index.html`: Leaflet → JSZip → PapaParse → `gtfs-core
 | Offline vektorová mapa | – | ano | `window.OFFLINE_MAP` + `window.maplibregl` |
 | Odkazy Linky/Letiště (SEO stránky) | ano | skryté | `window.APP_VERSION` |
 | Kontaktní formulář (WEB-003) | `contact.html` + `contact.php` (`mail()`), mimo menu, `noindex` | není (bez backendu, `contact.html` není v Gradle `include`) | jen `deploy-ftp.sh`, `pages.yml` ho nenasazuje; D-037 |
+| Stránka testerů Androidu (WEB-010) | `testers.html` + `js/testers.js` (en/sq, `contact.php`), mimo menu, `noindex` | není | jen `deploy-ftp.sh`; D-045 |
 | Zpětná vazba (FB-001) | – | karta `#fbcard`, menu `#mi-fb` → `tb-feedback`, `js/feedback.js`, výběr přílohy `onShowFileChooser` | odeslání POST na `https://tiranabus.al/feedback.php` (jen `deploy-ftp.sh`; `pages.yml` ani Gradle `include` ho nezahrnují; `js/feedback.js` je v APK přes `js/**`) |
 | Patička (WEB-004) | plná na všech stránkách (`js/footer.js`, `css/footer.css`), na hlavní stránce pod aplikací, na telefonu minimum | není (hlavní stránka ani `tickets.html`) | `footer.js` na `appassets.androidplatform.net` prvek `#sf` odstraní (do CORE-001) |
 | Menu | hlavička (desktop), hamburger (≤ 760 px) | `android/menu.js` (☰, třídy `am*`), přesouvá přepínač jazyka | vloženo Gradle taskem `prepareSite` |
