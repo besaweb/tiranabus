@@ -47,7 +47,7 @@ Aktualizováno: 2026-12-01
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
-| WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, video) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
+| WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
 | WEB-008 | Bez hlášky „Jízdní řády brzy skončí“ (banner `#expiry`) | SHARED | P3 | REVIEW | – | 2026-12-01 |
 | WEB-005 | Odkazy na sociální sítě v patičce (Instagram, Facebook, X, TikTok) | WEB | P3 | REVIEW | – | 2026-11-15 |
@@ -238,9 +238,9 @@ Aktualizováno: 2026-12-01
 
 ### WEB-011 Výzva k testování na hlavní stránce
 - Oblast: karta `.gplay` pod nápovědou v záložce Spojení (`showPlan` v `app.js`, `i18n.js`, `style.css`) · WEB (v APK se `.gplay` skrývá v `menu.css`; zadání uživatele 2026-12-04) · P3 · REVIEW
-- Popis: text `gplaySoon` („brzy na Google Play“) nahrazen klíči `testCall` a `testBtn` (16 jazyků), tlačítko vede na `https://tiranabus.al/testers.html`, pod ním video `img/tester.mp4` (H.264 1280 × 720, 4 s, 3,4 MB, bez ovládacích prvků: `autoplay muted loop playsinline`). Odznak „DONATION FOR App Store“, promo a Ko-fi zůstávají. Překlady jsou strojové (I18N-002).
+- Popis: text `gplaySoon` („brzy na Google Play“) nahrazen klíči `testCall` a `testBtn` (16 jazyků), tlačítko vede na `https://tiranabus.al/testers.html`, pod ním obrázek `img/tester.png` (362 × 153, 100 kB, ukázky obrazovek aplikace; video 3,4 MB se do kvóty FTP nevešlo). Odznak „DONATION FOR App Store“, promo a Ko-fi zůstávají. Překlady jsou strojové (I18N-002).
 - Kritéria: [x] testy 55/55 · [x] prohlížeč (web, česky, desktop) · [ ] telefon, tmavý režim, další jazyky (el, de) · [ ] po dokončení testování výzvu odstranit
-- Poznámky: video má 3,4 MB, obsahuje i zvukovou stopu, která se nepřehrává (místo na FTP je těsné, případně zmenšit/odstranit zvuk); klíč `gplaySoon` smazán ze všech jazyků.
+- Poznámky: obrázek má 100 kB (místo na FTP je těsné); klíč `gplaySoon` smazán ze všech jazyků.
 
 ### WEB-010 Stránka pro testery Androidu
 - Oblast: `testers.html`, `js/testers.js`, `privacy.html` · WEB (jen FTP, stejně jako `contact.html`; zadání uživatele 2026-12-04) · P2 · REVIEW
