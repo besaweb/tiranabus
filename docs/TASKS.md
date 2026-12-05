@@ -247,6 +247,7 @@ Aktualizováno: 2026-12-05
   - [ ] ověření na produkci po nasazení (uživatel) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
   - [ ] albánský text kreativ a odkaz na `greengarden.al` potvrdí klient · [ ] zmínit reklamu v `privacy.html` (odkaz s UTM, žádné sledování)
   - [ ] po 2027-01-01 kampaň a soubory `img/ads/gg-ny2027-*` odstranit
+- Jazyk (D-047): kampaň má `langs: ['sq']`, pruh se ukáže jen při albánském rozhraní a po přepnutí jazyka se hned přepočítá; testy `banner.test.js` 8, Playwright: en → sq → en → sq (světlý/tmavý 390, 1280).
 - Poznámky: na nízkých stolních oknech je pruh pod okrajem obrazovky (kompromis proti zmenšení mapy). Telefon užší než 320 px pruh neukáže.
 
 ### WEB-011 Výzva k testování na hlavní stránce

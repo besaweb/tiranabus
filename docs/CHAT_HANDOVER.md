@@ -17,7 +17,7 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 
 ## WEB-012 Reklamní pruh Green Garden
 - Chat: web · Větev: `feat/WEB-012-banner-greengarden` · Aktualizováno: 2026-12-05
-- Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/ads/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/ads/**` z APK, `tests/banner.test.js`, D-046.
+- Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/ads/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/ads/**` z APK, `tests/banner.test.js`, D-046; pruh jen v albánštině (`langs` v kampani, D-047).
 - Změněné soubory: `index.html`, `js/app.js`, `js/banner.js`, `js/i18n.js`, `css/style.css`, `android/build.gradle`, `img/ads/`, `tests/banner.test.js`, dokumentace.
 - Testy: `node --test "tests/*.test.js"` 59 OK, 2 přeskočeno (s `GTFS_ZIP`); Playwright: 1440, 1366 × 650, 761, 768, 520, 390, 320, tmavý režim, APK, mimo okno kampaně, 404 obrázku, sq.
 - Platformy: web ☑ · android ☐ (WEB ONLY, v APK nesmí být vidět; ověřit po buildu)
