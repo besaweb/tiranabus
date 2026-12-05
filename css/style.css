@@ -406,10 +406,16 @@ header {
 .gplay .kofi { display: block; width: 50%; max-width: 170px; margin: 12px auto 4px; }
 .gplay .kofi img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .gplay a:hover img { filter: brightness(1.05); }
-.gplay .testtxt { white-space: pre-line; }
+.gplay .testtxt { white-space: pre-line; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--soft); color: var(--fg); }
+.gplay .testtxt::first-line { color: var(--accent); font-weight: 700; font-size: 1.12em; }
 .gplay .testbtn { display: block; width: max-content; margin: 10px auto 4px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; text-decoration: none; }
 .gplay .testbtn:hover { filter: brightness(1.08); }
-.gplay .testimg { display: block; width: 100%; max-width: 362px; height: auto; margin: 12px 0 4px; border-radius: 14px; }
+.gplay .testimg { display: block; width: 100%; max-width: 362px; height: auto; margin: 12px 0 4px; border-radius: 14px; animation: tfloat 3.2s ease-in-out infinite; transition: transform .2s; }
+.gplay a:hover .testimg { animation-play-state: paused; transform: scale(1.04); }
+@keyframes tfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.gplay .testbtn { animation: tpulse 2.4s ease-in-out infinite; }
+@keyframes tpulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(200 16 46 / .45); } 50% { box-shadow: 0 0 0 8px rgb(200 16 46 / 0); } }
+@media (prefers-reduced-motion: reduce) { .gplay .testimg, .gplay .testbtn { animation: none; } }
 .gpbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 8px; background: #000; color: #fff; border: 1px solid #a6a6a6; text-decoration: none; }
 .gpbtn svg { width: 15px; height: 17px; flex: none; }
 .gpbtn span { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
