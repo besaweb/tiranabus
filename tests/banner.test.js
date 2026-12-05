@@ -52,8 +52,8 @@ test('Banner.CAMPAIGNS: platná konfigurace a existující obrázky 2× velikost
     assert.ok(Math.min(...c.sizes.map(s => s.w)) <= 320, 'chybí varianta pro telefon');
     for (const s of c.sizes) {
       assert.ok([[728, 90], [468, 60], [320, 50], [300, 250]].some(([w, h]) => w === s.w && h === s.h), 'neobvyklá velikost');
-      assert.ok(s.src.includes(`${s.w}x${s.h}`));
-      assert.match(s.src, /^img\/ads\/[\w.-]+\.webp$/);
+      assert.match(s.src, /^img\/promo\/[\w.-]+\.webp$/);
+      assert.doesNotMatch(s.src, /\d+x\d+/, 'filtry reklam blokují názvy s rozměry');
       const b = fs.readFileSync(path.join(ROOT, s.src));
       assert.equal(b.toString('latin1', 0, 4) + b.toString('latin1', 8, 12), 'RIFFWEBP');
       assert.equal(b.toString('latin1', 12, 16), 'VP8 ');
@@ -69,5 +69,5 @@ test('Banner: index.html má skrytý pruh, skript před app.js a obrázky nejdou
   assert.ok(h.indexOf('js/banner.js') > 0 && h.indexOf('js/banner.js') < h.indexOf('js/app.js'));
   assert.match(h, /rel="sponsored noopener"/);
   const g = fs.readFileSync(path.join(ROOT, 'android/build.gradle'), 'utf8');
-  assert.equal(g.split("'img/ads/**'").length - 1, 2);
+  assert.equal(g.split("'img/promo/**'").length - 1, 2);
 });
