@@ -1695,9 +1695,10 @@
     };
     const adHide = () => { adbar.hidden = true; app.classList.remove('hasad'); };
     const adRender = () => {
+      if (!Banner.any(Banner.CAMPAIGNS, Date.now(), I18N.lang)) return adHide();
       app.classList.toggle('hasad', adbar.parentNode === app);
       adbar.hidden = false;
-      const cs = getComputedStyle(adbar), r = Banner.pick(Banner.CAMPAIGNS, Date.now(), adbar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      const cs = getComputedStyle(adbar), r = Banner.pick(Banner.CAMPAIGNS, Date.now(), adbar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), I18N.lang);
       if (!r) return adHide();
       const { campaign: c, size: s } = r;
       if (adimg.getAttribute('src') !== s.src) { adimg.width = s.w; adimg.height = s.h; adimg.src = s.src; }
@@ -1716,6 +1717,7 @@
       try { history.replaceState(null, '', location.pathname.replace(/[a-z]{2}\/?$/, pageLang + '/') + location.search + location.hash); } catch (e) {}
     }
     applyLang();
+    adUp();
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
     if (!langBox.classList.contains('open')) { langBox.classList.add('open'); return; }
