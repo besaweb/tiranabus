@@ -399,7 +399,9 @@ header {
 
 .gplay { margin: 18px 4px 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .gplay p { margin: 0 0 4px; }
-.gplay .promo { display: block; width: 60%; max-width: 200px; height: auto; margin: 14px auto 4px; border-radius: 14px; }
+.gplay .promowrap { position: relative; width: 60%; max-width: 200px; margin: 14px auto 4px; }
+.gplay .promo { display: block; width: 100%; height: auto; border-radius: 14px; }
+.gplay .promowrap .gpbtn { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 2px 10px rgb(0 0 0 / .45); }
 .gplay .kofi { display: block; width: 50%; max-width: 170px; margin: 12px auto 4px; }
 .gplay .kofi img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .gplay a:hover img { filter: brightness(1.05); }
@@ -407,7 +409,6 @@ header {
 .gplay .testbtn { display: block; width: max-content; margin: 10px auto 4px; padding: 9px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; text-decoration: none; }
 .gplay .testbtn:hover { filter: brightness(1.08); }
 .gplay .testimg { display: block; width: 100%; max-width: 362px; height: auto; margin: 12px 0 4px; border-radius: 14px; }
-.gprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
 .gpbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 8px; background: #000; color: #fff; border: 1px solid #a6a6a6; text-decoration: none; }
 .gpbtn svg { width: 15px; height: 17px; flex: none; }
 .gpbtn span { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
