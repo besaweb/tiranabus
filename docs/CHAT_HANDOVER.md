@@ -15,6 +15,15 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Další krok: …
 ```
 
+## SEO-002 Přehled zastávek `/{jazyk}/stops/`
+- Chat: web · Větev: `claude/happy-turing-y2ocby` · Aktualizováno: 2026-12-05
+- Hotovo: stránka `/{jazyk}/stops/` (300 zastávek abecedně, čipy linek, 16 jazyků, klíče `seoStopsTitle/Desc/Intro`) v `tools/build-pages.js`, odkaz v patičce, na přehledu linek a v `noscript`, sitemap s hreflang. Starý generátor `pages-build.js` zahozen (main má `build-pages.js`).
+- Změněné soubory: `tools/build-pages.js`, `js/i18n.js`, `js/footer.js`, `css/tickets.css`, dokumentace.
+- Testy: `node --test` 61 OK, 2 přeskočeno (s `GTFS_ZIP`); `build-pages.js` 528 stránek, sitemap 531 URL; Playwright `/sq/stops/` 390 světlý/tmavý, 1280, bez přetečení.
+- Platformy: web ☑ · android – (WEB ONLY, statické stránky)
+- Problémy: překlady hu, uk, ro, pt psané ručně; `/stops/` zatím není v menu aplikace.
+- Další krok: PR, po nasazení odeslat sitemap v Search Console (SEO-001); případně stránky jednotlivých zastávek.
+
 ## WEB-012 Reklamní pruh Green Garden
 - Chat: web · Větev: `feat/WEB-012-banner-greengarden` · Aktualizováno: 2026-12-05
 - Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/ads/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/ads/**` z APK, `tests/banner.test.js`, D-046; pruh jen v albánštině (`langs` v kampani, D-047).

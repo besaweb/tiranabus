@@ -1,4 +1,4 @@
-// Vygeneruje statické stránky pro SEO: domovské stránky /{jazyk}/, přehled linek, stránky linek, letiště a sitemap.xml.
+// Vygeneruje statické stránky pro SEO: domovské stránky /{jazyk}/, přehled linek, stránky linek, zastávek, letiště a sitemap.xml.
 // Spuštění: node tools/build-pages.js [výstupní složka=site]   (V=<verze> přidá ?v= k css, SITE=https://tiranabus.al)
 // Vstupy: gtfs.zip ve výstupní složce (jinak v kořeni), index.html, js/*.js. Výstup se necommituje.
 const fs = require('fs');
@@ -133,7 +133,7 @@ function homePage(l) {
   rep('<meta property="og:type"', `<link rel="canonical" href="${url}">\n${alternates(x => `/${x}/`, '/')}\n<meta property="og:locale" content="${OGLOC[l]}">\n${LANGS.filter(x => x !== l).map(x => `<meta property="og:locale:alternate" content="${OGLOC[x]}">`).join('\n')}\n<meta property="og:type"`);
   rep('"@id": "https://tiranabus.al/#website", "url": "https://tiranabus.al/"', `"@id": "https://tiranabus.al/#website", "url": "${url}"`);
   rep('"inLanguage": "en"', `"inLanguage": "${l}"`);
-  rep(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div class="nojs"><h2>Tirana Bus</h2><p>${desc}</p><p><a href="${l}/lines/">${esc(t('lines'))}</a> · <a href="${l}/airport/">${esc(t('seoAirNav'))}</a> · <a href="tickets.html">${esc(t('tickets'))}</a> · <a href="privacy.html">${esc(t('privacy'))}</a></p></div></noscript>`);
+  rep(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><div class="nojs"><h2>Tirana Bus</h2><p>${desc}</p><p><a href="${l}/lines/">${esc(t('lines'))}</a> · <a href="${l}/airport/">${esc(t('seoAirNav'))}</a> · <a href="${l}/stops/">${esc(t('stops'))}</a> · <a href="tickets.html">${esc(t('tickets'))}</a> · <a href="privacy.html">${esc(t('privacy'))}</a></p></div></noscript>`);
   rep('<footer class="sf" id="sf" data-app></footer>', `<footer class="sf" id="sf" data-app>${FOOT.html({ t, lang: l, langHref: x => `${x}/` })}</footer>`);
   h = h.replace(/<use href="#/g, `<use href="${l}/#`);
   h = h.replace(/(data-seo="(?:lines|airport)" [^>]*href=")en\//g, `$1${l}/`);
@@ -250,8 +250,22 @@ function linesBody(f, slugs, l) {
     <h2><a href="${pre}${l}/airport/">${esc(t('seoAirNav'))}</a></h2>
     <ul class="linelist">${all.filter(isAir).map(item).join('')}</ul>
   </section>
-  <p><a class="cta" href="${pre}${l}/">${esc(t('seoHome'))} →</a></p>`;
+  <p><a class="cta" href="${pre}${l}/stops/">${esc(t('stops'))} →</a> <a class="cta" href="${pre}${l}/">${esc(t('seoHome'))} →</a></p>`;
   };
+}
+
+function stopsBody(f, l) {
+  const t = I18N.t, by = new Map();
+  for (const r of f.routes.values()) for (const d of r.dirs) for (const s of d.stops) {
+    if (!by.has(s.name)) by.set(s.name, new Set());
+    by.get(s.name).add(r);
+  }
+  const names = [...by.keys()].sort((a, b) => a.localeCompare(b, l));
+  return { n: names.length, body: pre => `  <section class="card">
+    <p class="intro">${esc(t('seoStopsIntro'))}</p>
+    <ul class="stoplist">${names.map(n => `<li><b>${esc(n)}</b> <span class="chips">${[...by.get(n)].sort(byShort).map(r => `<a class="chip" href="${pre}${l}/line/${slugsEn.get(r.id)}/" title="${esc(r.long || r.short)}">${badge(r)}</a>`).join('')}</span></li>`).join('')}</ul>
+  </section>
+  <p><a class="cta" href="${pre}${l}/">${esc(t('seoHome'))} →</a></p>` };
 }
 
 function airportBody(f, slugs, l) {
@@ -297,6 +311,11 @@ for (const l of LANGS) {
     l, path: 'airport', title: t('seoAirTitle'), desc: t('seoAirDesc'), h1: esc(t('seoAirTitle')),
     body: airportBody(f, slugs, l), crumbs: crumbs([t('seoAirNav'), `/${l}/airport/`])
   }));
+  const st = stopsBody(f, l);
+  write(`${l}/stops/index.html`, contentPage({
+    l, path: 'stops', title: t('seoStopsTitle'), desc: t('seoStopsDesc', { n: st.n }), h1: esc(t('seoStopsTitle')),
+    body: st.body, crumbs: crumbs([t('stops'), `/${l}/stops/`])
+  }));
   for (const r of f.routes.values()) {
     const s = slugs.get(r.id);
     write(`${l}/line/${s}/index.html`, contentPage({
@@ -310,6 +329,7 @@ for (const l of LANGS) {
 addGroup(l => `/${l}/`, '/');
 addGroup(l => `/${l}/lines/`);
 addGroup(l => `/${l}/airport/`);
+addGroup(l => `/${l}/stops/`);
 for (const s of routePaths) addGroup(l => `/${l}/line/${s}/`);
 
 const link = (hl, u) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${SITE}${u}"/>`;
@@ -322,4 +342,4 @@ for (const { g, root } of urls) {
 }
 sm.push(entry('/tickets.html', []), entry('/privacy.html', []));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm.join('\n')}\n</urlset>\n`);
-console.log(`Stránek: ${LANGS.length * (3 + routePaths.length)} (${routePaths.length} linek × ${LANGS.length} jazyků), sitemap: ${sm.length} URL`);
+console.log(`Stránek: ${LANGS.length * (4 + routePaths.length)} (${routePaths.length} linek × ${LANGS.length} jazyků), sitemap: ${sm.length} URL`);
