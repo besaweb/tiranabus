@@ -238,7 +238,7 @@ Aktualizováno: 2026-12-05
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
 
 ### WEB-012 Reklamní pruh Green Garden (silvestr 2027)
-- Oblast: `js/banner.js`, `#adbar` v `index.html`, `app.js` (`adPlace`, `adRender`), `style.css`, `img/ads/`, `android/build.gradle`, `tests/banner.test.js` · WEB ONLY (APK reklamy řeší AdMob a Pro, D-039, MKT-001; pruh se v APK odstraní podle `window.APP_VERSION` a `img/ads/**` je vyloučeno z Gradle `include`) · P2 · REVIEW (zadání uživatele 2026-12-05; D-046)
+- Oblast: `js/banner.js`, `#adbar` v `index.html`, `app.js` (`adPlace`, `adRender`), `style.css`, `img/promo/`, `android/build.gradle`, `tests/banner.test.js` · WEB ONLY (APK reklamy řeší AdMob a Pro, D-039, MKT-001; pruh se v APK odstraní podle `window.APP_VERSION` a `img/promo/**` je vyloučeno z Gradle `include`) · P2 · REVIEW (zadání uživatele 2026-12-05; D-046)
 - Popis: statický reklamní pruh pod aplikací pro klienta BesaWeb (restaurace Green Garden, silvestrovská oslava). Tři kreativy WebP v 2× (728 × 90, 468 × 60, 320 × 50) podle šířky pruhu, odkaz na `greengarden.al` s UTM (`rel="sponsored noopener"`, nová karta), popisek „Reklama“ v 16 jazycích (`adLabel`). Kampaň v `Banner.CAMPAIGNS` s oknem `from` / `to` (2026-12-05 až 2026-12-31 včetně), po skončení se pruh sám skryje. Bez ceny v kreativě. Bez skriptů třetích stran, takže bez souhlasu.
 - Rozložení: řádek mřížky `.app.hasad` pod mapou a postranním panelem; na stolním prohlížeči nižším než 700 px (`max-height: 699px`) mimo mřížku, v toku stránky před patičkou; na telefonu pod panelem; při psaní do polí (`body.sgpad`) skrytý; chyba načtení obrázku pruh skryje.
 - Kritéria:
@@ -246,8 +246,8 @@ Aktualizováno: 2026-12-05
   - [x] prohlížeč (Playwright): 1440 × 900 světlý/tmavý, 1366 × 650, 761 a 768, telefon 390 (světlý/tmavý), 320, 520; APK (`APP_VERSION`) bez pruhu; po 2027-01-01 a před 2026-12-05 skrytý; 404 obrázku skryje pruh; jazyk sq; bez chyb v konzoli, bez horizontálního přetečení, posun rozložení (CLS) bez rozdílu proti stavu bez pruhu
   - [ ] ověření na produkci po nasazení (uživatel) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
   - [ ] albánský text kreativ a odkaz na `greengarden.al` potvrdí klient · [ ] zmínit reklamu v `privacy.html` (odkaz s UTM, žádné sledování)
-  - [ ] po 2027-01-01 kampaň a soubory `img/ads/gg-ny2027-*` odstranit
-- Poznámky: na nízkých stolních oknech je pruh pod okrajem obrazovky (kompromis proti zmenšení mapy). Telefon užší než 320 px pruh neukáže.
+  - [ ] po 2027-01-01 kampaň a soubory `img/promo/gg-ny2027-*` odstranit
+- Poznámky: názvy kreativ bez rozměrů a složka `img/promo/` (filtry reklam v prohlížeči blokovaly `*-728x90.*` a `*-468x60.*`, zjištěno na produkci 2026-12-05; test hlídá, aby název neobsahoval `ŠxV`). Na nízkých stolních oknech je pruh pod okrajem obrazovky (kompromis proti zmenšení mapy). Telefon užší než 320 px pruh neukáže.
 
 ### WEB-011 Výzva k testování na hlavní stránce
 - Oblast: karta `.gplay` pod nápovědou v záložce Spojení (`showPlan` v `app.js`, `i18n.js`, `style.css`) · WEB (v APK se `.gplay` skrývá v `menu.css`; zadání uživatele 2026-12-04) · P3 · REVIEW

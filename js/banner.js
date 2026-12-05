@@ -7,9 +7,9 @@ const Banner = (() => {
       from: '2026-12-05T00:00:00+01:00',
       to: '2027-01-01T00:00:00+01:00',
       sizes: [
-        { w: 728, h: 90, src: 'img/ads/gg-ny2027-728x90.webp' },
-        { w: 468, h: 60, src: 'img/ads/gg-ny2027-468x60.webp' },
-        { w: 320, h: 50, src: 'img/ads/gg-ny2027-320x50.webp' }
+        { w: 728, h: 90, src: 'img/promo/gg-ny2027-wide.webp' },
+        { w: 468, h: 60, src: 'img/promo/gg-ny2027-mid.webp' },
+        { w: 320, h: 50, src: 'img/promo/gg-ny2027-slim.webp' }
       ]
     }
   ];
