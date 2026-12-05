@@ -1682,6 +1682,32 @@
     else if (sf.parentNode === side) side.parentNode.after(sf);
   }
   phoneMQ.addEventListener('change', placeFooter);
+  let adUp = () => {};
+  if (window.APP_VERSION) $('#adbar').remove();
+  else {
+    const app = $('#app'), adbar = $('#adbar'), adimg = $('#adimg'), adlink = $('#adlink'), adMQ = window.matchMedia('(min-width: 761px) and (max-height: 699px)');
+    let adT = null;
+    const adPlace = () => {
+      const sf = document.getElementById('sf');
+      if (!adMQ.matches) { if (adbar.parentNode !== app) app.appendChild(adbar); }
+      else if (sf && sf.parentNode === app.parentNode) sf.before(adbar);
+      else app.after(adbar);
+    };
+    const adHide = () => { adbar.hidden = true; app.classList.remove('hasad'); };
+    const adRender = () => {
+      app.classList.toggle('hasad', adbar.parentNode === app);
+      adbar.hidden = false;
+      const cs = getComputedStyle(adbar), r = Banner.pick(Banner.CAMPAIGNS, Date.now(), adbar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      if (!r) return adHide();
+      const { campaign: c, size: s } = r;
+      if (adimg.getAttribute('src') !== s.src) { adimg.width = s.w; adimg.height = s.h; adimg.src = s.src; }
+      adimg.alt = c.alt;
+      adlink.href = c.href;
+    };
+    adimg.addEventListener('error', adHide);
+    adUp = () => { adPlace(); adRender(); };
+    window.addEventListener('resize', () => { clearTimeout(adT); adT = setTimeout(adUp, 120); });
+  }
   function setLang(l) {
     I18N.setLang(l);
     try { localStorage.setItem('tirana-mhd-lang', l); } catch (e) {}
@@ -1728,5 +1754,6 @@
     } catch (e) {}
     endBoot(source === null);
   }
+  adUp();
   autoLoad();
 })();

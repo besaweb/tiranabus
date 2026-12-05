@@ -60,7 +60,7 @@ abstract class PrepareSite extends DefaultTask {
     fs.copy {
       from(repo) {
         include 'index.html', 'tickets.html', 'gtfs.zip', 'css/**', 'js/**', 'data/**', 'img/**'
-        exclude 'data/etransport/**'
+        exclude 'data/etransport/**', 'img/ads/**'
       }
       from(androidDir) {
         include 'menu.js', 'menu.css', 'splash.webp', 'validity.html', 'validity.js'
@@ -174,7 +174,7 @@ def prepareSite = tasks.register('prepareSite', PrepareSite) {
   outDir = layout.buildDirectory.dir('site')
   sources.from(fileTree('..') {
     include 'index.html', 'tickets.html', 'gtfs.zip', 'css/**', 'js/**', 'data/**', 'img/**'
-    exclude 'data/etransport/**'
+    exclude 'data/etransport/**', 'img/ads/**'
   })
   sources.from(fileTree('.') {
     include 'menu.js', 'menu.css', 'splash.webp', 'validity.html', 'validity.js', 'boot-extra.html'

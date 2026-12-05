@@ -26,9 +26,10 @@ index.html, tickets.html, privacy.html, css/, js/, data/, img/   ← SHARED zdro
 | I18N | `js/i18n.js` (`I18N`) | 16 jazyků, `t(klíč, {p})`, `pl(klíč, n)` | všechny jazyky mají stejné klíče |
 | UI | `js/app.js` | mapa, panely, formulář, načtení feedu, jízdné (`FARE`), verze (`VERSION`) | jediné místo UI logiky |
 | UI | `css/style.css`, `css/tickets.css` | vzhled, tokeny, světlý/tmavý režim | přes CSS proměnné |
+| Core | `js/banner.js` (`Banner`) | kampaně reklamního pruhu (`CAMPAIGNS`), `live`, `fit`, `pick` podle času a šířky | bez DOM, `module.exports` |
 | Ostatní | `js/consent.js` (vypnutý souhlas s reklamou), `js/tickets.js`, `js/privacy.js` | | |
 
-Pořadí skriptů v `index.html`: Leaflet → JSZip → PapaParse → `gtfs-core` → `places` → `demo` → `extra-airport` → `i18n` → `consent` → `app`. Moduly jsou globální proměnné.
+Pořadí skriptů v `index.html`: Leaflet → JSZip → PapaParse → `gtfs-core` → `places` → `demo` → `extra-airport` → `i18n` → `consent` → `banner` → `app`. Moduly jsou globální proměnné.
 
 ## Data a jejich tok
 
@@ -80,6 +81,7 @@ Pořadí skriptů v `index.html`: Leaflet → JSZip → PapaParse → `gtfs-core
 | Tirana BUS PRO (CORE-007, D-038) | není (bez zámků, rozšířené vyhledávání zdarma) | položka menu ☰ (`tb-pro`), karta `#procard`, odznaky PRO v menu, zámky karet Oblíbené trasy / Oblíbené zastávky / Moje místa a Rozšířeného vyhledávání | `window.APP_VERSION` zapíná vrstvu Pro, `window.PRO_ENFORCE` (Gradle, `PRO_ENFORCE=1`) vynucení zámků, nativní mosty `window.TBPro` (zatím neexistuje) a `window.TBAds` (`Ads.java`); stav v `<html data-pro="free|open|pro">` |
 | Moje poloha (MAP-001) | není | tlačítko na mapě, panel `#geo`, oprávnění k poloze v `MainActivity` | `window.APP_VERSION` && `navigator.geolocation` (`GEO` v `app.js`) |
 | Dlaždice a fonty | online | `DiskCache` v `cacheDir/ext`: klíč SHA-256 URL, limit 100 MB (při překročení se maže nejstarší na 80 %), platnost 30 dní (po vypršení se zkusí stáhnout znovu, offline se použije stará kopie), úklid při startu | `MainActivity.external`, `DiskCache.java` |
+| Reklamní pruh Green Garden (WEB-012, D-046) | `#adbar` pod mapou a panelem (řádek mřížky `.app.hasad`; na stolním okně nižším než 700 px v toku před `#sf`), kreativy `img/ads/*.webp`, kampaň v `Banner.CAMPAIGNS` | odstraněn, `img/ads/**` mimo Gradle `include` (reklamy řeší AdMob, D-039) | `window.APP_VERSION` (`app.js`), `exclude` v `android/build.gradle` |
 | GA4 | ano | ano (z `index.html`) | – |
 
 Vkládání do `index.html` v APK je přes `sed`/`python` na konkrétní řetězce – po změně hlavičky nebo pořadí skriptů ověřit build (CORE-002).

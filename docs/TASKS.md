@@ -1,6 +1,6 @@
 # Tasks – Tirana Bus
 
-Aktualizováno: 2026-12-01
+Aktualizováno: 2026-12-05
 
 **Pravidla:** ID `PREFIX-NNN` se nikdy nepoužije znovu (prefixy CORE, WEB, AND, GTFS, POI, MAP, DATA, I18N, UX, SEO, MKT, BUG, TEST, DOC, FB). Priority P0 kritická – P3 nízká. Stavy BACKLOG → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED vždy s důvodem. Platforma SHARED / WEB / ANDROID (WEB/ANDROID se zdůvodněním). SHARED je DONE až s ☑ u obou platforem. DONE = splněná kritéria + testy + dokumentace; pak přesun do Archivu. Před založením hledat podobný úkol.
 
@@ -47,6 +47,7 @@ Aktualizováno: 2026-12-01
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
+| WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
 | WEB-008 | Bez hlášky „Jízdní řády brzy skončí“ (banner `#expiry`) | SHARED | P3 | REVIEW | – | 2026-12-01 |
@@ -235,6 +236,18 @@ Aktualizováno: 2026-12-01
 - Kritéria:
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
+
+### WEB-012 Reklamní pruh Green Garden (silvestr 2027)
+- Oblast: `js/banner.js`, `#adbar` v `index.html`, `app.js` (`adPlace`, `adRender`), `style.css`, `img/ads/`, `android/build.gradle`, `tests/banner.test.js` · WEB ONLY (APK reklamy řeší AdMob a Pro, D-039, MKT-001; pruh se v APK odstraní podle `window.APP_VERSION` a `img/ads/**` je vyloučeno z Gradle `include`) · P2 · REVIEW (zadání uživatele 2026-12-05; D-046)
+- Popis: statický reklamní pruh pod aplikací pro klienta BesaWeb (restaurace Green Garden, silvestrovská oslava). Tři kreativy WebP v 2× (728 × 90, 468 × 60, 320 × 50) podle šířky pruhu, odkaz na `greengarden.al` s UTM (`rel="sponsored noopener"`, nová karta), popisek „Reklama“ v 16 jazycích (`adLabel`). Kampaň v `Banner.CAMPAIGNS` s oknem `from` / `to` (2026-12-05 až 2026-12-31 včetně), po skončení se pruh sám skryje. Bez ceny v kreativě. Bez skriptů třetích stran, takže bez souhlasu.
+- Rozložení: řádek mřížky `.app.hasad` pod mapou a postranním panelem; na stolním prohlížeči nižším než 700 px (`max-height: 699px`) mimo mřížku, v toku stránky před patičkou; na telefonu pod panelem; při psaní do polí (`body.sgpad`) skrytý; chyba načtení obrázku pruh skryje.
+- Kritéria:
+  - [x] testy 61 (59 OK, 2 přeskočeno), z toho `banner.test.js` 6
+  - [x] prohlížeč (Playwright): 1440 × 900 světlý/tmavý, 1366 × 650, 761 a 768, telefon 390 (světlý/tmavý), 320, 520; APK (`APP_VERSION`) bez pruhu; po 2027-01-01 a před 2026-12-05 skrytý; 404 obrázku skryje pruh; jazyk sq; bez chyb v konzoli, bez horizontálního přetečení, posun rozložení (CLS) bez rozdílu proti stavu bez pruhu
+  - [ ] ověření na produkci po nasazení (uživatel) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
+  - [ ] albánský text kreativ a odkaz na `greengarden.al` potvrdí klient · [ ] zmínit reklamu v `privacy.html` (odkaz s UTM, žádné sledování)
+  - [ ] po 2027-01-01 kampaň a soubory `img/ads/gg-ny2027-*` odstranit
+- Poznámky: na nízkých stolních oknech je pruh pod okrajem obrazovky (kompromis proti zmenšení mapy). Telefon užší než 320 px pruh neukáže.
 
 ### WEB-011 Výzva k testování na hlavní stránce
 - Oblast: karta `.gplay` pod nápovědou v záložce Spojení (`showPlan` v `app.js`, `i18n.js`, `style.css`) · WEB (v APK se `.gplay` skrývá v `menu.css`; zadání uživatele 2026-12-04) · P3 · REVIEW
