@@ -423,6 +423,11 @@ header {
 .gpbtn b { font-size: 13px; font-weight: 600; }
 .gpbtn:hover { filter: brightness(1.2); }
 .adslot { flex: none; min-height: 50px; }
+.adbar { grid-area: ad; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px var(--gutr) 6px var(--gut); background: var(--panel); border-top: 1px solid var(--line); }
+.adtag { font: 500 10px/12px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.adlink { display: block; max-width: 100%; line-height: 0; border-radius: 6px; overflow: hidden; }
+.adlink img { display: block; max-width: 100%; height: auto; }
+.app.hasad { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head head" "side map" "ad ad"; }
 
 /* Medium widths: icon-only navigation */
 @media (min-width: 761px) and (max-width: 1099px) {
@@ -501,6 +506,10 @@ header {
   .leaflet-top.leaflet-right .leaflet-control { margin-right: 10px; }
   .jt { font-size: 21px; }
   .side .sf { flex: none; margin: 8px 0 0; border-radius: 16px; overflow: hidden; }
+  .app.hasad { grid-template-rows: auto var(--maph, 44%) minmax(0, 1fr) auto; grid-template-areas: "head" "map" "side" "ad"; }
+  .app.hasad .side { padding-bottom: 12px; }
+  .adbar { padding: 4px env(safe-area-inset-right, 0px) calc(4px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px); }
+  .sgpad .adbar { display: none; }
 }
 @media (max-width: 380px) {
   .brand small { font-size: 11px; }
