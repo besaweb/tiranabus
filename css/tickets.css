@@ -1,7 +1,7 @@
 :root {
   --bg: #F2F4F8; --panel: #FFFFFF; --fg: #15213F; --muted: #5E6A85; --line: #E1E6EF; --soft: #F5F7FB; --accent: #C8102E;
   --shadow: 0 1px 2px rgb(16 30 60 / .05), 0 4px 14px rgb(16 30 60 / .06);
-  --ui: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --ui: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
   --display: var(--ui);
 }
 :root[data-theme="dark"] {
@@ -12,9 +12,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.5 var(--ui);
-  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+  --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
 }
-header, main { max-width: 720px; margin: 0 auto; }
+header, main { width: min(720px, calc(100% - var(--gl) - var(--gr))); margin: 0 auto; }
+main { flex: 1 0 auto; padding-bottom: 32px; }
 header { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
 .back { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; }
 .back:hover { background: var(--soft); }
@@ -43,3 +45,59 @@ dd.big { font-weight: 600; font-size: 16px; }
 .card li { margin-bottom: 6px; }
 .card a { color: var(--accent); }
 .meta { color: var(--muted); font-size: 13px; margin: 0; }
+.badge { display: inline-block; min-width: 2.2em; padding: 2px 9px; border-radius: 8px; font-weight: 800; text-align: center; letter-spacing: 0; }
+h1 .badge { font-size: .8em; }
+.crumbs { display: flex; gap: 8px; }
+.cta { display: inline-block; margin: 2px 12px 8px 0; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 700; text-decoration: none; }
+.cta:hover { filter: brightness(1.08); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { text-decoration: none; }
+.chip .badge { padding: 5px 12px; }
+.stops { margin: 0 0 12px; padding-left: 26px; columns: 2 220px; column-gap: 28px; }
+.stops li { margin-bottom: 3px; break-inside: avoid; }
+.tt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tt th, .tt td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.tt thead th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.tt tbody th { font-weight: 600; white-space: nowrap; }
+.linelist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.card .linelist li { margin: 0; }
+.linelist a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--fg); text-decoration: none; }
+.linelist a:hover { border-color: var(--accent); }
+.card h2 a { color: inherit; text-decoration: none; }
+.card h3 { margin-top: 16px; }
+.card h3:first-child { margin-top: 0; }
+.form { display: grid; gap: 14px; }
+.cinfo { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.card .cinfo li { display: flex; align-items: flex-start; gap: 12px; margin: 0; }
+.cinfo svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fld { display: grid; gap: 5px; font-weight: 600; font-size: 13px; color: var(--muted); }
+.fld input, .fld textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--fg); font: 400 15px/1.4 var(--ui); }
+.fld textarea { resize: vertical; min-height: 120px; }
+.fld input:focus, .fld textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; background: var(--panel); }
+.fld input.err, .fld textarea.err { border-color: var(--accent); }
+.pick { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 8px 14px; border: 1px dashed var(--line); border-radius: 12px; background: var(--soft); color: var(--fg); font: 600 14px var(--ui); cursor: pointer; }
+.pick:hover { background: var(--panel); border-color: var(--accent); }
+.pick svg { width: 18px; height: 18px; color: var(--accent); }
+.hint { font-weight: 400; font-size: 12px; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.files:empty { display: none; }
+.files li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--fg); font-weight: 400; font-size: 14px; }
+.files span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files button { flex: none; width: 28px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.files button:hover { background: var(--line); color: var(--fg); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.status { margin: 0; min-height: 1.4em; font-weight: 600; font-size: 14px; }
+.status.ok { color: #1E8E4E; }
+.status.bad { color: var(--accent); }
+:root[data-theme="dark"] .status.ok { color: #4FD58A; }
+.send { justify-self: start; border: 0; margin: 0; cursor: pointer; font: 700 15px var(--ui); }
+.send:disabled { opacity: .6; cursor: default; }
+@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+.langs { display: flex; gap: 8px; margin: 0 0 14px; }
+.langs button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: var(--fg); font: 500 13px var(--ui); cursor: pointer; }
+.langs button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chk { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--fg); }
+.chk input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+.card ol { margin: 0 0 10px; padding-left: 22px; }
+.card ol li { margin-bottom: 6px; }

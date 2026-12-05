@@ -2,6 +2,8 @@
 
 Prototyp mapy městské dopravy v Tiraně nad GTFS feedem: linky, zastávky, odjezdy a vyhledání spojení.
 
+Vývojová dokumentace (architektura, úkoly, rozhodnutí, testování) je ve složce [`docs/`](docs/), pravidla pro Claude Code v `CLAUDE.md`.
+
 ## Spuštění
 
 Otevři `index.html` v prohlížeči. Podklad OpenStreetMap funguje jen přes web server:
@@ -31,7 +33,9 @@ a pak http://localhost:8000/
 | `js/places.js`, `data/poi.json` | volitelné rozšířené vyhledávání míst a ulic (data © OpenStreetMap contributors, ODbL; přegenerovat `node tools/poi-build.js`) |
 | `data/walk.json` | pěší síť ulic pro docházku k místům (© OpenStreetMap contributors, ODbL; přegenerovat `node tools/walk-build.js`) |
 | `robots.txt`, `sitemap.xml`, `favicon.ico`, `img/og.jpg` | pro vyhledávače (hlavní doména tiranabus.al) |
-| `tools/pages-build.js`, `tools/pages-i18n.js`, `css/pages.css` | generátor statických stránek pro vyhledávače (`/airport/`, `/lines/`, `/line/<linka>/`, `/stops/`, jazykové kopie úvodní stránky `/<jazyk>/`, `sitemap.xml` s hreflang); `node tools/pages-build.js <výstupní složka> [gtfs.zip] [verze]`, volá ho `deploy-ftp.sh` a `pages.yml`, výstup se do gitu necommituje |
+| `contact.html`, `contact.php`, `js/contact.js` | kontaktní formulář (jméno, e-mail, předmět, zpráva, až 3 fotky); `contact.php` odešle zprávu na tiranabus@besaweb.al přes `mail()`; jen web na FTP hostingu, zatím bez odkazu v menu |
+| `testers.html`, `js/testers.js` | přihláška testerů Androidu (jméno, příjmení, e-mail Google Play účtu, souhlas); en + sq, odesílá přes `contact.php`; jen web na FTP hostingu, mimo menu |
+| `tools/build-pages.js` | generátor statických stránek linek, letiště a přehledů ve 12 jazycích (`/{jazyk}/line/{linka}/`) a `sitemap.xml` s hreflang; spouští se při nasazení: `node tools/build-pages.js site` |
 | `.htaccess`, `404.html` | přesměrování www a chybová stránka, jen na FTP |
 
 ## Doplňkové linky na letiště (LU-NA)
@@ -53,7 +57,7 @@ Městský feed letiště neobsahuje, protože Rinas leží mimo území Tirany a
 
 Web běží na https://tiranabus.al (nahrání: `bash deploy-ftp.sh`, údaje v `.ftp.env` mimo git) a na GitHub Pages.
 
-Ve složce `android/` je WebView obálka. `bash android/build.sh` (Git Bash, Android SDK a Android Studio JBR) vytvoří `android/out/TiranaBus.apk`, bez Gradle. APK obsahuje web, knihovny a lokální `gtfs.zip`, při startu zkusí stáhnout čerstvý feed z GitHub Pages. Mapové dlaždice potřebují internet. Instalace: nahrát APK do telefonu a povolit instalaci z neznámých zdrojů. Klíč `android/tirana-bus.keystore` je mimo git, bez něj nejde aplikaci aktualizovat.
+Ve složce `android/` je WebView obálka. `./gradlew apk` ve složce `android/` (potřebuje JDK 17+, např. JBR z Android Studia v `JAVA_HOME`, a Android SDK v `ANDROID_HOME`) vytvoří `android/out/TiranaBus.apk`, `./gradlew aab` pak `TiranaBus.aab`. APK obsahuje web, knihovny a lokální `gtfs.zip`, při startu zkusí stáhnout čerstvý feed z GitHub Pages. Obsahuje offline vektorovou mapu Tirany (`android/map/tirana.mbtiles`); ostatní podklady se při prohlížení ukládají do mezipaměti. Instalace: nahrát APK do telefonu a povolit instalaci z neznámých zdrojů. Klíč `android/tirana-bus.keystore` je mimo git, bez něj nejde aplikaci aktualizovat. Heslo se bere z `android/keystore.properties` (vzor `keystore.properties.example`) nebo z proměnné `TB_KS_PASS`.
 
 ## Parametry plánovače (`js/gtfs-core.js`)
 

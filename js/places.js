@@ -244,6 +244,153 @@ const Places = (() => {
     return it.pts.reduce((b, p) => dist(p, c) < dist(b, c) ? p : b, it.pts[0]);
   }
 
-  return { norm, build, search, label, access, between, route, stopWalks, net, center, dist, RANK, WALK_V };
+  const AREA = { s: 41.22, w: 19.62, n: 41.46, e: 20.02 };
+  const MAX_ACC = 1500;
+  const valid = p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180 && !(p[0] === 0 && p[1] === 0);
+  const inArea = (p, a = AREA) => valid(p) && p[0] >= a.s && p[0] <= a.n && p[1] >= a.w && p[1] <= a.e;
+
+  function locate(p, acc, a = AREA) {
+    if (!valid(p)) return 'invalid';
+    if (!inArea(p, a)) return 'outside';
+    if (acc != null && !(acc <= MAX_ACC)) return 'inaccurate';
+    return 'ok';
+  }
+
+  function nearest(stops, p, n = 5, key = s => s.id) {
+    const best = new Map();
+    for (const s of stops) {
+      if (!valid([s.lat, s.lon])) continue;
+      const d = dist(p, [s.lat, s.lon]), k = key(s), b = best.get(k);
+      if (!b || d < b.d) best.set(k, { s, d });
+    }
+    return [...best.values()].sort((a, b) => a.d - b.d).slice(0, n);
+  }
+
+  function poiFromPlace(it, lang) {
+    const c = center(it);
+    return { n: label(it, lang).trim().slice(0, 40), c: it.c, d: '', lat: c[0], lon: c[1] };
+  }
+  function poiDup(list, x, max = 30) {
+    const n = norm(x.n);
+    return (list || []).some(p => norm(p.n) === n && dist([p.lat, p.lon], [x.lat, x.lon]) <= max);
+  }
+
+  function nearPlace(idx, p, max = 60) {
+    let best = null, bd = max;
+    for (const it of (idx && idx.items) || []) for (const q of it.pts) {
+      const d = dist(p, q) + (it.pts.length > 1 || it.c === 'street' ? 15 : 0);
+      if (d <= bd) { bd = d; best = it; }
+    }
+    return best;
+  }
+
+  const SLOTS = ['home', 'work', 'school'];
+  const KINDS = ['stop', 'place', 'gps', 'map'];
+  const ICONS = ['house', 'briefcase-business', 'graduation-cap', 'building-2', 'shopping-cart', 'shopping-bag', 'utensils', 'coffee', 'heart-pulse', 'dumbbell',
+    'landmark', 'plane', 'train-front', 'bus-front', 'car-front', 'map-pin', 'users', 'church', 'tree-pine', 'star'];
+  const SLOT_IC = { home: 'house', work: 'briefcase-business', school: 'graduation-cap' };
+  const IC_WORDS = [
+    ['plane', 'letist airport aeroport rinas'],
+    ['house', 'domov doma domu home shtepi chata chalupa'],
+    ['briefcase-business', 'prace work job puna kancelar'],
+    ['graduation-cap', 'skola skolka school shkoll univerzit universit fakult kolej'],
+    ['building-2', 'urad office zyra bashki ministr banka bank posta'],
+    ['shopping-cart', 'obchod supermarket market potravin dyqan carrefour spar conad lidl'],
+    ['shopping-bag', 'nakup shopping mall qendr'],
+    ['utensils', 'restaura restoran jidl obed vecer food lunch dinner pizz'],
+    ['coffee', 'kav cafe coffee kafe bar'],
+    ['heart-pulse', 'lekar nemocn zdravi doctor hospital klinik spital mjek poliklin farmaci pharmac'],
+    ['dumbbell', 'fit gym posilov palestr sport'],
+    ['landmark', 'pamat muze museum muzeu monument'],
+    ['train-front', 'vlak nadrazi train tren'],
+    ['bus-front', 'autobus bus terminal'],
+    ['car-front', 'auto car parking parkovist makin garaz'],
+    ['users', 'rodin family famil babick dedeck rodic prind mama tata kamarad pratel friend shok gjysh'],
+    ['church', 'kostel church kish xhami mosque mesit'],
+    ['tree-pine', 'park prirod les nature liqen lake dajti hory zahrad garden'],
+    ['star', 'oblib favorit fav']
+  ].map(([i, w]) => [i, w.split(' ')]);
+
+  function presets(raw) {
+    let o;
+    try { o = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { o = null; }
+    const out = {};
+    if (!o || typeof o !== 'object') return out;
+    for (const k of SLOTS) {
+      const p = o[k];
+      if (!p || typeof p !== 'object') continue;
+      const x = { n: typeof p.n === 'string' ? p.n.trim().slice(0, 24) : '' };
+      if (KINDS.includes(p.k) && valid([+p.lat, +p.lon])) Object.assign(x, { k: p.k, l: String(p.l || '').slice(0, 80), lat: +p.lat, lon: +p.lon });
+      if (ICONS.includes(p.i)) x.i = p.i;
+      if (x.n || x.k || x.i) out[k] = x;
+    }
+    return out;
+  }
+
+  function presetHit(name, q) {
+    const a = norm(name), b = norm(q);
+    return !!b && (a.startsWith(b) || a.split(' ').some(w => w.startsWith(b)));
+  }
+
+  function presetIcon(p, slot) {
+    if (p && ICONS.includes(p.i)) return p.i;
+    const ws = norm(p && p.n || '').split(/[^a-z0-9]+/).filter(Boolean);
+    const hit = IC_WORDS.find(([, keys]) => ws.some(w => keys.some(k => w.startsWith(k))));
+    return hit ? hit[0] : SLOT_IC[slot] || 'map-pin';
+  }
+
+  const POI_MAX = 100;
+
+  function pois(raw) {
+    let o;
+    try { o = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { o = null; }
+    const list = Array.isArray(o) ? o : o && Array.isArray(o.items) ? o.items : [];
+    const out = [], ids = new Set();
+    for (const p of list) {
+      if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !/^[\w-]{1,40}$/.test(p.id) || ids.has(p.id)) continue;
+      const n = typeof p.n === 'string' ? p.n.trim().slice(0, 40) : '', pt = [+p.lat, +p.lon];
+      if (!n || !inArea(pt)) continue;
+      ids.add(p.id);
+      const x = { id: p.id, n, d: typeof p.d === 'string' ? p.d.trim().slice(0, 200) : '', lat: pt[0], lon: pt[1], ts: +p.ts || 0 };
+      if (typeof p.c === 'string' && /^[a-z]{2,10}$/.test(p.c)) x.c = p.c;
+      out.push(x);
+      if (out.length >= POI_MAX) break;
+    }
+    return out;
+  }
+
+  const ROUTE_MAX = 50;
+
+  function routeEnd(p) {
+    if (!p || typeof p !== 'object' || !['stop', 'place'].includes(p.k) || !valid([+p.lat, +p.lon])) return null;
+    const l = String(p.l || '').trim().slice(0, 80);
+    return l ? { k: p.k, l, lat: +p.lat, lon: +p.lon } : null;
+  }
+
+  function routeKey(r) {
+    return [r.f.l, r.t.l].map(norm).join('|');
+  }
+
+  function routes(raw) {
+    let o;
+    try { o = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { o = null; }
+    const list = Array.isArray(o) ? o : o && Array.isArray(o.items) ? o.items : [];
+    const out = [], ids = new Set(), keys = new Set();
+    for (const p of list) {
+      if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !/^[\w-]{1,20}$/.test(p.id) || ids.has(p.id)) continue;
+      const f = routeEnd(p.f), t = routeEnd(p.t);
+      if (!f || !t) continue;
+      const r = { id: p.id, n: typeof p.n === 'string' ? p.n.trim().slice(0, 60) : '', f, t }, k = routeKey(r);
+      if (keys.has(k)) continue;
+      ids.add(p.id); keys.add(k);
+      out.push(r);
+      if (out.length >= ROUTE_MAX) break;
+    }
+    return out;
+  }
+
+  const poiHit = (p, q) =>presetHit(p.n, q) || (!!p.d && presetHit(p.d, q));
+
+  return { norm, build, search, label, access, between, route, stopWalks, net, center, dist, locate, inArea, nearest, nearPlace, poiFromPlace, poiDup, presets, presetHit, presetIcon, pois, poiHit, routes, routeKey, ROUTE_MAX, SLOTS, ICONS, AREA, MAX_ACC, POI_MAX, RANK, WALK_V };
 })();
 if (typeof module !== 'undefined') module.exports = Places;

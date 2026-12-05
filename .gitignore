@@ -7,3 +7,7 @@ android/*.keystore
 *.apk
 
 .ftp.env
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/ads.properties
