@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-const TO = 'tiranabus@besaweb.al';
+const TO = 'support@besaweb.al';
 const FROM = 'noreply@tiranabus.al';
 const MAX_FILES = 3;
 const MAX_SIZE = 4194304;
