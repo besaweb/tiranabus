@@ -104,7 +104,7 @@
     fd.append('email', f.email.value.trim());
     fd.append('subject', T.en.subject + ': ' + name);
     fd.append('message', 'Android tester signup\nFirst name: ' + f.first.value.trim() + '\nLast name: ' + f.last.value.trim() + '\nGoogle Play email: ' + f.email.value.trim() + '\nConsent to processing for testing: yes\nPage language: ' + l);
-    fd.append('website', f.website.value.trim());
+    fd.append('website', '');
     fd.append('lang', l);
     send.disabled = true;
     send.textContent = d.sending;
