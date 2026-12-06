@@ -124,6 +124,22 @@ Při MAP-001 (GPS), AND-005 (nákupy) a MKT-001 (reklamy) formulář aktualizova
 | Finanční / zdravotní funkce | Ne |
 | Oprávnění | `INTERNET`; od verze s MAP-001 i `ACCESS_FINE_LOCATION` a `ACCESS_COARSE_LOCATION` (jen v popředí, po klepnutí) |
 
+## Deklarace přesné polohy (AND-012)
+
+Play Console › App content › Location Permissions (termín 27. 1. 2027, Minimum Scope Location). Text k vložení (en), stav 2026-12-06, před odesláním ověřit proti aktuální verzi aplikace:
+
+> Tirana Bus is a public-transport map and journey planner for Tirana. Precise location is used only in the foreground, once, after the user taps the "My location" button (or, in the first-run prompt, to show the user's position on the map). It is not collected, stored or sent to any server; all processing happens on the device.
+>
+> Core functionality that needs precise location:
+> 1. Nearest stops: the app lists the five nearest stops with walking distance. Tirana's stops are dense (often 100–300 m apart, with separate stops for each direction), so an approximate location (about 2 km) would show the wrong stops and the wrong side of the road.
+> 2. Journey planner: "My location" becomes the origin of the trip, and the walk to the first stop is part of the route and time calculation.
+>
+> The app does not use background location. Location is requested via the system dialog with both precise and approximate options, and the app works if the user chooses approximate or denies the permission (the user can still search stops and plan routes manually).
+
+Poznámky k rozhodnutí (D-xxx po schválení):
+- `MAX_ACC` v `js/places.js` je 1500 m: aplikace dnes přijme i hrubou polohu. Recenzent Google to může vnímat jako důkaz, že FINE není nutné. Přísnější argument: zpřísnit `MAX_ACC` (např. 300 m) nebo při hrubé poloze nabídnout výběr zastávky ručně – řešit před odesláním, nebo zvolit variantu 3 z AND-012.
+- Poloha při startu (UX-023) je jednorázová, nejen po klepnutí; text výše to pokrývá. Při změně chování text upravit.
+
 ## Postup prvního vydání
 
 1. **Účet (rozhodnuto 2026-11-07): osobní účet, veřejné jméno vývojáře „BesaWeb“.** Poplatek 25 USD, doklad a karta na vlastní jméno (ne předplacená), ověření telefonu s Androidem v aplikaci Play Console. Před produkcí uzavřený test: alespoň 12 testerů nepřetržitě 14 dní, pak kontrola Googlem (obvykle do 7 dní). Nové účty hned deklarují status obchodníka (DSA); obchodník s osobním účtem má na Google Play veřejný telefon a adresu – ověřit, zda jde uvést jinou než domácí adresu. Zdroj: Play Console Help (answer 14151465, 6112435, 13628312, 17594752), ověřeno 2026-11-07.

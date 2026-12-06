@@ -24,6 +24,8 @@ Aktualizováno: 2026-12-05
 | AND-009 | Dočasný testovací přepínač PRO v menu (`PRO_TEST=1`) | ANDROID | P3 | REVIEW | CORE-007, MKT-001 | 2026-11-12 |
 | AND-010 | `ADS_TEST=1`: podepsaný release s testovacími ID Google (build pro testery) | ANDROID | P3 | REVIEW | MKT-001 | 2026-11-12 |
 | AND-011 | Play Console: optimalizace kódu DEX (obfuskace 0 %) → R8 v release | ANDROID | P1 | REVIEW | – | 2026-11-14 |
+| AND-012 | Play: deklarace přesné polohy (`ACCESS_FINE_LOCATION`, Minimum Scope Location, termín 27. 1. 2027) | ANDROID | P2 | READY | AND-008, MAP-002 | 2026-12-06 |
+| MAP-002 | Přísnější přesnost polohy (`MAX_ACC` 1500 m → cca 300 m) a postup při hrubé poloze | ANDROID ONLY | P2 | BACKLOG | – (blokuje AND-012) | 2026-12-06 |
 | AND-006 | Barvy systémových lišt podle motivu stránky (přepínač v aplikaci vs. systém) | ANDROID | P3 | BACKLOG | – | 2026-11-07 |
 | I18N-002 | Korektury překladů rodilými mluvčími (sq, en prioritně) | SHARED | P2 | BACKLOG | – | 2026-11-07 |
 | GTFS-002 | Varianty tras linek (větve) | SHARED | P2 | BACKLOG | – | 2026-11-07 |
@@ -191,6 +193,31 @@ Aktualizováno: 2026-12-05
 - Kritéria:
   - [x] APK `1.109` (`PRO_TEST`, `ADS_TEST`) v emulátoru: start, mapa, menu, Pro přepínač, bez pádu a výjimek v logcatu; `seeds.txt` obsahuje `Ads.set/privacy/options`
   - [ ] telefon: zpětná vazba (výběr souboru), poloha, banner s testovací reklamou, Pro po nákupu · [ ] po nahrání do Play: skóre obfuskace v Play Console, Pre-launch report
+### AND-012 Play: deklarace přesné polohy
+- Oblast: Play Console, `android/AndroidManifest.xml`, `MainActivity.java` · ANDROID ONLY (oprávnění a politika Play se týkají jen APK; web používá prohlížečový dotaz) · P2 · READY
+- Popis: Google Play od 27. 1. 2027 vymáhá politiku Minimum Scope Location u aplikací s `ACCESS_FINE_LOCATION` bez deklarace v Play Console (e-mail Developer Update, 2026-12-06). Dnes manifest deklaruje FINE i COARSE (`AndroidManifest.xml:4-5`), `MainActivity` žádá obě najednou (řádek 119), web část volá `getCurrentPosition` s `enableHighAccuracy: true` (jednorázově, ne sledování). Přesnost je potřeba pro nejbližší zastávky a výchozí bod plánovače (UX-023, UX-028); hrubá poloha by v husté městské síti určila zastávku špatně.
+- Varianty: (1) podat deklaraci s odůvodněním (doporučeno) · (2) 60denní automatický odklad v Play Console · (3) jen COARSE / tlačítko polohy (povinné až od SDK 37, zásah do WebView obálky). Rozhodnutí zapsat do `DECISIONS.md`.
+- Kritéria:
+  - [x] text odůvodnění (en) připraven v `docs/play/README.md` › Deklarace přesné polohy (2026-12-06)
+  - [ ] MAP-002 (zpřísnění `MAX_ACC`, dnes 1500 m) hotovo, nebo rozhodnuto deklaraci odeslat bez něj
+  - [ ] Play Console › App content › Location Permissions: deklarace odeslána k posouzení
+  - [ ] stav schválení ověřen před 27. 1. 2027, jinak využít odklad
+  - [ ] rozhodnutí (1/2/3) zapsáno do `DECISIONS.md`
+
+### MAP-002 Přísnější přesnost polohy
+- Oblast: `js/places.js` (`MAX_ACC`), `js/app.js` (`geoOnce`, `locate`, poloha při startu UX-023/UX-028), `js/i18n.js` (`geoInaccurate`), `tests/geo.test.js` · ANDROID ONLY (Moje poloha je podle D-028 jen v APK; logika je ve sdíleném `places.js`, web ji nezobrazuje) · P2 · BACKLOG
+- Popis: `MAX_ACC` je 1500 m (D-028), aplikace tedy přijme i hrubou polohu (`ACCESS_COARSE_LOCATION`, cca 2 km se do limitu často vejde). To oslabuje odůvodnění `ACCESS_FINE_LOCATION` v deklaraci pro Google Play (AND-012). Zpřísnit limit a jasně řešit stav, kdy uživatel povolí jen přibližnou polohu.
+- Varianty pro hrubou polohu (rozhodnout před implementací, zapsat do `DECISIONS.md` jako upřesnění D-028):
+  1. odmítnout jako dnes (`geoInaccurate`) s nabídkou otevřít nastavení oprávnění (přesná poloha) nebo vybrat zastávku ručně
+  2. zobrazit nejbližší zastávky s upozorněním „přibližná poloha“, do „Odkud“ nevyplňovat
+- Kritéria:
+  - [ ] nová hodnota `MAX_ACC` zdůvodněná (rozestup zastávek, běžná přesnost GPS venku/uvnitř), zapsaná do `DECISIONS.md`
+  - [ ] `tests/geo.test.js` pokrývá novou hranici; `node --test "tests/*.test.js"` zelené
+  - [ ] hláška pro hrubou / přibližnou polohu ve všech 12 jazycích (`js/i18n.js`)
+  - [ ] APK v emulátoru: poloha s přesností 50 m → OK, 1000 m → hláška podle zvolené varianty; povolení jen „Přibližná“ → hláška; poloha při startu (UX-023, UX-028) se chová stejně
+  - [ ] telefon (uživatel): uvnitř budovy i venku, tmavý režim
+  - [ ] text deklarace v `docs/play/README.md` (AND-012) odpovídá výslednému chování
+
 ### BUG-004 Časy zasahují do názvů zastávek
 - Oblast: UI, výsledky spojení · SHARED · P2 · REVIEW
 - Popis: sloupec s časem u zastávek v rozbalené trase (`.ls time`, `.lm li time`) měl pevnou šířku 44 px, takže při větším písmu (nastavení velikosti písma v Androidu / tablet) text přetekl do názvu zastávky. Šířka je nově v `em` (minimum, `nowrap`) a odsazení seznamu mezilehlých zastávek (`.lm`) také, takže mezera a zarovnání názvů zůstávají při každé velikosti písma. Nahlášeno uživatelem na tabletu (foto 2026-11-14).
