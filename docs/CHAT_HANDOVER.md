@@ -17,12 +17,13 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 
 ## DATA-004 Automatické nasazení feedu na FTP
 - Chat: 02 Web · Větev: `feat/DATA-004-deploy-feed` · Aktualizováno: 2026-12-29
-- **Termín: 2026-12-31 večer**, pak na tiranabus.al (feed 2026-11-12) končí platnost a web nenajde žádný městský spoj.
+- Feed 2027 nahrán na tiranabus.al 2026-12-29 ručně (`tools/deploy-feed.sh` z PC, údaje z `.ftp.env`); ověřeno: platnost do 31. 12. 2027, linka 11 po 6 min, `gtfs.zip` shodný s release. PR 72 sloučen.
 - Hotovo: `deploy-feed.yml`, `tools/deploy-feed.sh`, statistiky linek podle sezóny v `tools/build-pages.js`, D-048.
 - Testy: `node --test` 61 OK, 2 přeskočeno (feed 2026-12-21); `build-pages.js` 528 stránek, linka 11 „every 6 min“. 8 scénářů na lokálním FTP prošlo před předáním.
-- Platformy: web ☐ · android – (WEB ONLY)
-- Problémy: neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB); při plné kvótě smaže `gtfs.zip` a ohlásí „Hotovo“.
-- Další krok: volné místo na FTP, secrets (`gh secret set -f .ftp.env`), sloučit PR, `gh workflow run deploy-feed.yml`; ověřit „Platnost dat“ 31. 12. 2027 a `/en/line/11/`; potom upravit DATA-004 a GTFS-001.
+- Platformy: web ☑ (ruční běh) · android – (WEB ONLY)
+- Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB).
+- Další krok: uživatel zadá secrets, potom `deploy-feed` spustit ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
+- Lokální spuštění na Windows: skript má v pracovní kopii CRLF, spouštět z kopie bez `\r` uložené v `tools/`.
 - Navazující (po souhlasu): `deploy-ftp.sh` ukončit chybou při selhání nahrání; feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
 
 ## SEO-002 Přehled zastávek `/{jazyk}/stops/`
