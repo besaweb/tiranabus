@@ -24,7 +24,7 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB).
 - Další krok: uživatel zadá secrets, potom `deploy-feed` spustit ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
 - Lokální spuštění na Windows: skript má v pracovní kopii CRLF, spouštět z kopie bez `\r` uložené v `tools/`.
-- Navazující (po souhlasu): `deploy-ftp.sh` ukončit chybou při selhání nahrání; feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
+- Navazující (po souhlasu): feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
 
 ## SEO-002 Přehled zastávek `/{jazyk}/stops/`
 - Chat: web · Větev: `claude/happy-turing-y2ocby` · Aktualizováno: 2026-12-05
