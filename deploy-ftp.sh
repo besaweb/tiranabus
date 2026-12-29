@@ -29,5 +29,5 @@ while IFS= read -r f; do printf 'upload-file = "%s"
 url = "ftp://%s%s/%s"
 ' "$SW/$f" "$FTP_HOST" "$FTP_DIR" "$f" >> "$CFG"; n=$((n + 1)); done < <(cd "$S" && find . -type f ! -name .curl-files | sed 's#^\./##' | sort)
 echo "Nahrávám $n souborů na $FTP_HOST$FTP_DIR (verze $V)"
-curl -sS --ftp-ssl-control --ftp-create-dirs --retry 2 -u "$FTP_USER:$FTP_PASS" -K "$CFG"
+curl -sS --fail-early --ftp-ssl-control --ftp-create-dirs --retry 2 -u "$FTP_USER:$FTP_PASS" -K "$CFG" || { echo "CHYBA: nahrávání selhalo, web může být neúplný. Zkontroluj volné místo na FTP a ${URL}gtfs.zip, pak spusť znovu." >&2; exit 1; }
 echo "Hotovo: $URL"

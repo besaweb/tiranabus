@@ -48,6 +48,7 @@ Aktualizováno: 2026-12-29
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
+| BUG-007 | `deploy-ftp.sh` při selhání nahrání vypsal „Hotovo“ (curl bez `--fail-early`); opraveno, ověřeno na zkušebním FTP, zbývá ostré nasazení | WEB | P1 | REVIEW | – | 2026-12-29 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
