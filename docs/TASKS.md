@@ -31,6 +31,7 @@ Aktualizováno: 2026-12-05
 | GTFS-004 | `fare_*` a odkazy na PDF řády (`timetable_pages.txt`) | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-002 | Skript pro přegenerování `data/gtfs-extra.zip` | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-003 | Kontrola stránky Luna v hlídání feedu | SHARED | P3 | BACKLOG | DATA-001 | 2026-11-07 |
+| DATA-004 | Automatické nasazení feedu a SEO stránek na FTP (`deploy-feed.yml`) | WEB | P0 | REVIEW | secrets, místo na FTP | 2026-12-29 |
 | WEB-002 | Odznak Google Play jako odkaz na aplikaci | WEB | P3 | BLOCKED | publikace v Play | 2026-11-07 |
 | SEO-002 | Stránky jednotlivých zastávek, schema.org pro linky (abecední přehled `/{jazyk}/stops/` hotový, čeká na PR) | WEB | P3 | REVIEW | – | 2026-11-07 |
 | UX-019 | Jen jedna karta (Oblíbené zastávky / trasy / Moje místa) naráz | ANDROID ONLY | P3 | REVIEW | – | 2026-11-10 |

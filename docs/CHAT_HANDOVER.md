@@ -15,6 +15,16 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Další krok: …
 ```
 
+## DATA-004 Automatické nasazení feedu na FTP
+- Chat: 02 Web · Větev: `feat/DATA-004-deploy-feed` · Aktualizováno: 2026-12-29
+- **Termín: 2026-12-31 večer**, pak na tiranabus.al (feed 2026-11-12) končí platnost a web nenajde žádný městský spoj.
+- Hotovo: `deploy-feed.yml`, `tools/deploy-feed.sh`, statistiky linek podle sezóny v `tools/build-pages.js`, D-048.
+- Testy: `node --test` 61 OK, 2 přeskočeno (feed 2026-12-21); `build-pages.js` 528 stránek, linka 11 „every 6 min“. 8 scénářů na lokálním FTP prošlo před předáním.
+- Platformy: web ☐ · android – (WEB ONLY)
+- Problémy: neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB); při plné kvótě smaže `gtfs.zip` a ohlásí „Hotovo“.
+- Další krok: volné místo na FTP, secrets (`gh secret set -f .ftp.env`), sloučit PR, `gh workflow run deploy-feed.yml`; ověřit „Platnost dat“ 31. 12. 2027 a `/en/line/11/`; potom upravit DATA-004 a GTFS-001.
+- Navazující (po souhlasu): `deploy-ftp.sh` ukončit chybou při selhání nahrání; feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
+
 ## SEO-002 Přehled zastávek `/{jazyk}/stops/`
 - Chat: web · Větev: `claude/happy-turing-y2ocby` · Aktualizováno: 2026-12-05
 - Hotovo: stránka `/{jazyk}/stops/` (300 zastávek abecedně, čipy linek, 16 jazyků, klíče `seoStopsTitle/Desc/Intro`) v `tools/build-pages.js`, odkaz v patičce, na přehledu linek a v `noscript`, sitemap s hreflang. Starý generátor `pages-build.js` zahozen (main má `build-pages.js`).

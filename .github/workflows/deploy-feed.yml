@@ -1,0 +1,67 @@
+name: deploy-feed
+# Po gtfs-watch nahraje na tiranabus.al nový gtfs.zip a SEO stránky, pokud se liší od toho, co na FTP je.
+# Kód webu nenasazuje (deploy-ftp.sh). Secrets: FTP_HOST, FTP_USER, FTP_PASS, FTP_DIR.
+
+on:
+  workflow_run:
+    workflows: [gtfs-watch]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: deploy-feed
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TITLE: Nasazení feedu na FTP selhalo
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Stáhnout feed z release
+        run: |
+          gh release download tirana-latest -p gtfs.zip -O new.zip
+          unzip -tq new.zip
+
+      - name: Porovnat a nahrát
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: bash tools/deploy-feed.sh new.zip
+
+      - name: Uzavřít hlášení
+        if: success()
+        run: |
+          for n in $(gh issue list --state open --search "in:title \"$TITLE\"" --json number -q '.[].number'); do
+            gh issue close "$n" --comment "Nasazení už prošlo ($(date -u '+%F %H:%M') UTC)."
+          done
+
+      - name: Upozornit na chybu
+        if: failure()
+        run: |
+          run="https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number -q '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Selhalo i $(date -u '+%F %H:%M') UTC. Běh: $run"
+          else
+            gh issue create --title "$TITLE ($(date -u +%F))" --body "@besaweb tiranabus.al nemusí mít aktuální jízdní řády. Běh: $run"
+          fi

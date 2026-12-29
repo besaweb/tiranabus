@@ -1,5 +1,5 @@
 // Vygeneruje statické stránky pro SEO: domovské stránky /{jazyk}/, přehled linek, stránky linek, zastávek, letiště a sitemap.xml.
-// Spuštění: node tools/build-pages.js [výstupní složka=site]   (V=<verze> přidá ?v= k css, SITE=https://tiranabus.al)
+// Spuštění: node tools/build-pages.js [výstupní složka=site]   (V=<verze> přidá ?v= k css, SITE=https://tiranabus.al, DAY=RRRRMMDD den, pro který platí řády)
 // Vstupy: gtfs.zip ve výstupní složce (jinak v kořeni), index.html, js/*.js. Výstup se necommituje.
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +16,7 @@ const VQ = process.env.V ? '?v=' + process.env.V : '';
 const LANGS = I18N.LANGS;
 const OGLOC = { cs: 'cs_CZ', en: 'en_US', sq: 'sq_AL', it: 'it_IT', de: 'de_DE', pl: 'pl_PL', fr: 'fr_FR', es: 'es_ES', mk: 'mk_MK', el: 'el_GR', ru: 'ru_RU', tr: 'tr_TR', hu: 'hu_HU', uk: 'uk_UA', ro: 'ro_RO', pt: 'pt_PT' };
 const TODAY = new Date().toISOString().slice(0, 10);
+const DAY = process.env.DAY || TODAY.replace(/-/g, '');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const write = (rel, txt) => {
@@ -46,7 +47,9 @@ function feedFor(l) {
 
 const WD = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 function dayStats(f, r, dir, wd) {
-  const trips = r.trips.filter(tr => tr.dir === dir && tr.st.length && f.cal.get(tr.service) && f.cal.get(tr.service)[WD[wd]] === '1');
+  const day = f.from && DAY < f.from ? f.from : f.to && DAY > f.to ? f.to : DAY;
+  const runs = c => c && c[WD[wd]] === '1' && c.start_date <= day && day <= c.end_date;
+  const trips = r.trips.filter(tr => tr.dir === dir && tr.st.length && runs(f.cal.get(tr.service)));
   if (!trips.length) return null;
   let first = Infinity, last = -Infinity;
   const dep = new Set(), hw = [];
