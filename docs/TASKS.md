@@ -1,6 +1,6 @@
 # Tasks – Tirana Bus
 
-Aktualizováno: 2026-12-29
+Aktualizováno: 2026-12-30
 
 **Pravidla:** ID `PREFIX-NNN` se nikdy nepoužije znovu (prefixy CORE, WEB, AND, GTFS, POI, MAP, DATA, I18N, UX, SEO, MKT, BUG, TEST, DOC, FB). Priority P0 kritická – P3 nízká. Stavy BACKLOG → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED vždy s důvodem. Platforma SHARED / WEB / ANDROID (WEB/ANDROID se zdůvodněním). SHARED je DONE až s ☑ u obou platforem. DONE = splněná kritéria + testy + dokumentace; pak přesun do Archivu. Před založením hledat podobný úkol.
 
@@ -48,7 +48,7 @@ Aktualizováno: 2026-12-29
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
-| BUG-007 | `deploy-ftp.sh` při selhání nahrání vypsal „Hotovo“ (curl bez `--fail-early`); opraveno, ověřeno na zkušebním FTP, zbývá ostré nasazení | WEB | P1 | REVIEW | – | 2026-12-29 |
+| BUG-008 | `deploy-ftp.sh` skončí na Git for Windows bez `unzip`; zip zkontroluje `tar` z Windows (ověřeno na dobrém a poškozeném zipu, zbývá ostré nasazení) | WEB | P2 | REVIEW | – | 2026-12-30 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
@@ -246,7 +246,7 @@ Aktualizováno: 2026-12-29
 - Kritéria:
   - [x] testy 61 (59 OK, 2 přeskočeno), z toho `banner.test.js` 6
   - [x] prohlížeč (Playwright): 1440 × 900 světlý/tmavý, 1366 × 650, 761 a 768, telefon 390 (světlý/tmavý), 320, 520; APK (`APP_VERSION`) bez pruhu; po 2027-01-01 a před 2026-12-05 skrytý; 404 obrázku skryje pruh; jazyk sq; bez chyb v konzoli, bez horizontálního přetečení, posun rozložení (CLS) bez rozdílu proti stavu bez pruhu
-  - [ ] ověření na produkci po nasazení (uživatel) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
+  - [x] ověření na produkci 2026-12-30 (Chrome, 1680 px, sq: pruh viditelný; všechny tři obrázky HTTP 200; bez zkoušky s blokátorem reklam) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
   - [ ] albánský text kreativ a odkaz na `greengarden.al` potvrdí klient · [ ] zmínit reklamu v `privacy.html` (odkaz s UTM, žádné sledování)
   - [ ] po 2027-01-01 kampaň a soubory `img/promo/gg-ny2027-*` odstranit
 - Jazyk (D-047): kampaň má `langs: ['sq']`, pruh se ukáže jen při albánském rozhraní a po přepnutí jazyka se hned přepočítá; testy `banner.test.js` 8, Playwright: en → sq → en → sq (světlý/tmavý 390, 1280).
@@ -324,6 +324,7 @@ Aktualizováno: 2026-12-29
 | UX-016 | Přidání místa: Moje aktuální poloha / Vybrat na mapě | 2026-11-09 | PR #19 |
 | UX-017 | Tlačítko Zpět v kartách a skrytí plánovače | 2026-11-09 | PR #19 |
 | UX-018 | Úvodní pohled mapy: střed Tirany, přiblížení 13 | 2026-11-09 | PR #19 |
+| BUG-007 | `deploy-ftp.sh` při selhání nahrání vypsal „Hotovo“ (curl bez `--fail-early`); ověřeno na zkušebním FTP, ostré nasazení 2026-12-30 proběhlo (571 souborů) | 2026-12-30 | – |
 | BUG-001 | Cena RT na palubě sjednocena na 300 L / 3,50 € (data z luna.al, ověřeno 29. 10. 2026; `tkPriceB` ve 12 jazycích a `tickets.html`) | 2026-11-09 | – |
 | BUG-002 | Plánovač vracel spojení s chůzí začínající před zadaným časem (příčina: `tidy` nehlídal čas začátku první chůze; oprava parametrem `tOrg`; test bez `todo`, snapshot přegenerován, nejlepší příjezd ve 160 dotazech nikdy horší) | 2026-11-09 | – |
 | WEB-001 | `deploy-ftp.sh` odmítne běh mimo `main`, s necommitovanými změnami sledovaných souborů a při rozdílu proti `origin/main` (guardy ověřeny odděleně, skript samotný se nespouštěl) | 2026-11-09 | – |

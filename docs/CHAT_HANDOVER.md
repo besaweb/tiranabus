@@ -21,7 +21,7 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Hotovo: `deploy-feed.yml`, `tools/deploy-feed.sh`, statistiky linek podle sezóny v `tools/build-pages.js`, D-048.
 - Testy: `node --test` 61 OK, 2 přeskočeno (feed 2026-12-21); `build-pages.js` 528 stránek, linka 11 „every 6 min“. 8 scénářů na lokálním FTP prošlo před předáním.
 - Platformy: web ☑ (ruční běh) · android – (WEB ONLY)
-- Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB).
+- Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Místo na FTP 2026-12-30: využito 17,9 MB ze 100 MB.
 - Další krok: uživatel zadá secrets, potom `deploy-feed` spustit ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
 - Lokální spuštění na Windows: skript má v pracovní kopii CRLF, spouštět z kopie bez `\r` uložené v `tools/`.
 - Navazující (po souhlasu): feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
@@ -36,13 +36,14 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Další krok: PR, po nasazení odeslat sitemap v Search Console (SEO-001); případně stránky jednotlivých zastávek.
 
 ## WEB-012 Reklamní pruh Green Garden
-- Chat: web · Větev: `feat/WEB-012-banner-greengarden` · Aktualizováno: 2026-12-05
+- Chat: web · Větev: `feat/WEB-012-banner-greengarden` · Aktualizováno: 2026-12-30
 - Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/promo/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/promo/**` z APK, `tests/banner.test.js`, D-046; pruh jen v albánštině (`langs` v kampani, D-047).
 - Změněné soubory: `index.html`, `js/app.js`, `js/banner.js`, `js/i18n.js`, `css/style.css`, `android/build.gradle`, `img/promo/`, `tests/banner.test.js`, dokumentace.
 - Testy: `node --test "tests/*.test.js"` 59 OK, 2 přeskočeno (s `GTFS_ZIP`); Playwright: 1440, 1366 × 650, 761, 768, 520, 390, 320, tmavý režim, APK, mimo okno kampaně, 404 obrázku, sq.
 - Platformy: web ☑ · android ☐ (WEB ONLY, v APK nesmí být vidět; ověřit po buildu)
 - Problémy: albánský text a odkaz potvrdí klient; zmínka v `privacy.html` zatím ne.
-- Další krok: PR a zelené CI, sloučit, nasadit z čistého `main` (FTP, Pages), ověřit na produkci; po 2027-01-01 odstranit kampaň a `img/promo/gg-ny2027-*`, úkol uzavřít.
+- Nasazeno 2026-12-30 (PR 66, `6c1daea7`; FTP i Pages), pruh na produkci ověřen.
+- Další krok: po 2027-01-01 odstranit kampaň a `img/promo/gg-ny2027-*`, úkol uzavřít.
 
 ## CORE-007 Tirana BUS PRO
 - Chat: 08 PRO funkce · Větev: `feat/CORE-007-pro-plany` · Aktualizováno: 2026-11-12
