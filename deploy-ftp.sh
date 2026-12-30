@@ -18,7 +18,12 @@ sed -i -E "s#((src|href)=\"(css|js)/[^\"?]+\.(js|css))\"#\1?v=$V\"#g" "$S/index.
 if ! curl -fsSL --retry 3 -o "$S/gtfs.zip" https://github.com/besaweb/tiranabus/releases/download/tirana-latest/gtfs.zip; then
   cp gtfs.zip "$S/gtfs.zip"
 fi
-unzip -tq "$S/gtfs.zip"
+# Git for Windows nemusí mít unzip, pak zip zkontroluje tar z Windows.
+if command -v unzip >/dev/null; then
+  unzip -tq "$S/gtfs.zip"
+else
+  "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xOf "$(cygpath -w "$S/gtfs.zip")" >/dev/null
+fi
 V=$V node tools/build-pages.js "$S"
 sed -i -E "s#((src|href)=\"(css|js)/[^\"?]+\.(js|css))\"#\1?v=$V\"#g" "$S"/??/index.html
 
