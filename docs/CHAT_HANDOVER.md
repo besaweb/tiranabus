@@ -15,9 +15,29 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 - Další krok: …
 ```
 
+## DATA-004 Automatické nasazení feedu na FTP
+- Chat: 02 Web · Větev: `feat/DATA-004-deploy-feed` · Aktualizováno: 2026-12-29
+- Feed 2027 nahrán na tiranabus.al 2026-12-29 ručně (`tools/deploy-feed.sh` z PC, údaje z `.ftp.env`); ověřeno: platnost do 31. 12. 2027, linka 11 po 6 min, `gtfs.zip` shodný s release. PR 72 sloučen.
+- Hotovo: `deploy-feed.yml`, `tools/deploy-feed.sh`, statistiky linek podle sezóny v `tools/build-pages.js`, D-048.
+- Testy: `node --test` 61 OK, 2 přeskočeno (feed 2026-12-21); `build-pages.js` 528 stránek, linka 11 „every 6 min“. 8 scénářů na lokálním FTP prošlo před předáním.
+- Platformy: web ☑ (ruční běh) · android – (WEB ONLY)
+- Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Na FTP je málo místa: `deploy-ftp.sh` nespouštět, dokud tam není aspoň 3 MB volných (lépe 5 MB).
+- Další krok: uživatel zadá secrets, potom `deploy-feed` spustit ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
+- Lokální spuštění na Windows: skript má v pracovní kopii CRLF, spouštět z kopie bez `\r` uložené v `tools/`.
+- Navazující (po souhlasu): feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
+
+## SEO-002 Přehled zastávek `/{jazyk}/stops/`
+- Chat: web · Větev: `claude/happy-turing-y2ocby` · Aktualizováno: 2026-12-05
+- Hotovo: stránka `/{jazyk}/stops/` (300 zastávek abecedně, čipy linek, 16 jazyků, klíče `seoStopsTitle/Desc/Intro`) v `tools/build-pages.js`, odkaz v patičce, na přehledu linek a v `noscript`, sitemap s hreflang. Starý generátor `pages-build.js` zahozen (main má `build-pages.js`).
+- Změněné soubory: `tools/build-pages.js`, `js/i18n.js`, `js/footer.js`, `css/tickets.css`, dokumentace.
+- Testy: `node --test` 61 OK, 2 přeskočeno (s `GTFS_ZIP`); `build-pages.js` 528 stránek, sitemap 531 URL; Playwright `/sq/stops/` 390 světlý/tmavý, 1280, bez přetečení.
+- Platformy: web ☑ · android – (WEB ONLY, statické stránky)
+- Problémy: překlady hu, uk, ro, pt psané ručně; `/stops/` zatím není v menu aplikace.
+- Další krok: PR, po nasazení odeslat sitemap v Search Console (SEO-001); případně stránky jednotlivých zastávek.
+
 ## WEB-012 Reklamní pruh Green Garden
 - Chat: web · Větev: `feat/WEB-012-banner-greengarden` · Aktualizováno: 2026-12-05
-- Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/promo/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/promo/**` z APK, `tests/banner.test.js`, D-046.
+- Hotovo: `js/banner.js`, `#adbar` (mřížka, nízké stolní okno v toku stránky, telefon), tři kreativy `img/promo/gg-ny2027-*.webp`, `adLabel` v 16 jazycích, vyloučení `img/promo/**` z APK, `tests/banner.test.js`, D-046; pruh jen v albánštině (`langs` v kampani, D-047).
 - Změněné soubory: `index.html`, `js/app.js`, `js/banner.js`, `js/i18n.js`, `css/style.css`, `android/build.gradle`, `img/promo/`, `tests/banner.test.js`, dokumentace.
 - Testy: `node --test "tests/*.test.js"` 59 OK, 2 přeskočeno (s `GTFS_ZIP`); Playwright: 1440, 1366 × 650, 761, 768, 520, 390, 320, tmavý režim, APK, mimo okno kampaně, 404 obrázku, sq.
 - Platformy: web ☑ · android ☐ (WEB ONLY, v APK nesmí být vidět; ověřit po buildu)

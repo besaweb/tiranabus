@@ -37,8 +37,26 @@ test('Banner.pick: mimo termín nebo bez místa nic, jinak kampaň a velikost', 
 test('Banner.pick: z více aktivních kampaní vybírá podle náhody, neaktivní přeskočí', () => {
   const old = { ...C, id: 'old', to: '2026-12-01T00:00:00+01:00' }, b = { ...C, id: 'b' };
   const now = Date.parse('2026-12-20T12:00:00+01:00');
-  assert.equal(Banner.pick([old, C, b], now, 800, () => 0).campaign.id, 'x');
-  assert.equal(Banner.pick([old, C, b], now, 800, () => 0.99).campaign.id, 'b');
+  assert.equal(Banner.pick([old, C, b], now, 800, 'sq', () => 0).campaign.id, 'x');
+  assert.equal(Banner.pick([old, C, b], now, 800, 'sq', () => 0.99).campaign.id, 'b');
+});
+
+test('Banner: kampaň s langs se zobrazí jen v daném jazyce', () => {
+  const sq = { ...C, langs: ['sq'] };
+  const now = Date.parse('2026-12-20T12:00:00+01:00');
+  assert.equal(Banner.any([sq], now, 'sq'), true);
+  assert.equal(Banner.any([sq], now, 'en'), false);
+  assert.equal(Banner.any([sq], now, undefined), false);
+  assert.equal(Banner.any([sq], Date.parse('2027-02-01T00:00:00+01:00'), 'sq'), false);
+  assert.equal(Banner.pick([sq], now, 800, 'sq').campaign, sq);
+  assert.equal(Banner.pick([sq], now, 800, 'cs'), null);
+  assert.equal(Banner.pick([C], now, 800, 'cs').campaign, C);
+  assert.equal(Banner.pick([sq, C], now, 800, 'en', () => 0).campaign, C);
+});
+
+test('Banner.CAMPAIGNS: Green Garden jen v albánštině', () => {
+  const gg = Banner.CAMPAIGNS.find(c => c.id === 'gg-ny2027');
+  assert.deepEqual(gg.langs, ['sq']);
 });
 
 test('Banner.CAMPAIGNS: platná konfigurace a existující obrázky 2× velikosti', () => {

@@ -1,6 +1,6 @@
 # Tasks – Tirana Bus
 
-Aktualizováno: 2026-12-05
+Aktualizováno: 2026-12-29
 
 **Pravidla:** ID `PREFIX-NNN` se nikdy nepoužije znovu (prefixy CORE, WEB, AND, GTFS, POI, MAP, DATA, I18N, UX, SEO, MKT, BUG, TEST, DOC, FB). Priority P0 kritická – P3 nízká. Stavy BACKLOG → READY → IN_PROGRESS → REVIEW → DONE; BLOCKED vždy s důvodem. Platforma SHARED / WEB / ANDROID (WEB/ANDROID se zdůvodněním). SHARED je DONE až s ☑ u obou platforem. DONE = splněná kritéria + testy + dokumentace; pak přesun do Archivu. Před založením hledat podobný úkol.
 
@@ -8,7 +8,7 @@ Aktualizováno: 2026-12-05
 
 | ID | Název | Pl. | P | Stav | Závisí na | Akt. |
 |---|---|---|---|---|---|---|
-| GTFS-001 | Feed 2027 (současný končí 31. 12. 2026) | SHARED | P0 | BLOCKED | DATA-001 | 2026-11-07 |
+| GTFS-001 | Feed 2027 (platí do 31. 12. 2027; web nasazen 29. 12., zbývá ověřit APK) | SHARED | P0 | REVIEW | ověření v APK | 2026-12-29 |
 | CORE-001 | Objekt `PLATFORM` místo `OFFLINE_MAP`/`APP_VERSION` | SHARED | P1 | BACKLOG | TEST-001 | 2026-11-07 |
 | CORE-002 | Explicitní vkládací body pro Android místo přepisování `index.html` v Gradle | ANDROID | P1 | BACKLOG | – | 2026-11-07 |
 | I18N-001 | Texty Android menu/platnosti/úvodu do `i18n.js` | SHARED | P2 | BACKLOG | TEST-002 | 2026-11-07 |
@@ -31,8 +31,9 @@ Aktualizováno: 2026-12-05
 | GTFS-004 | `fare_*` a odkazy na PDF řády (`timetable_pages.txt`) | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-002 | Skript pro přegenerování `data/gtfs-extra.zip` | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-003 | Kontrola stránky Luna v hlídání feedu | SHARED | P3 | BACKLOG | DATA-001 | 2026-11-07 |
+| DATA-004 | Automatické nasazení feedu a SEO stránek na FTP (`deploy-feed.yml`) | WEB | P1 | REVIEW | secrets | 2026-12-29 |
 | WEB-002 | Odznak Google Play jako odkaz na aplikaci | WEB | P3 | BLOCKED | publikace v Play | 2026-11-07 |
-| SEO-002 | Stránky zastávek (493 × 12), schema.org pro linky | WEB | P3 | BACKLOG | – | 2026-11-07 |
+| SEO-002 | Stránky jednotlivých zastávek, schema.org pro linky (abecední přehled `/{jazyk}/stops/` hotový, čeká na PR) | WEB | P3 | REVIEW | – | 2026-11-07 |
 | UX-019 | Jen jedna karta (Oblíbené zastávky / trasy / Moje místa) naráz | ANDROID ONLY | P3 | REVIEW | – | 2026-11-10 |
 | BUG-003 | Klepnutí na existující vlastní bod nevyvolá nabídku; sjednocení vzhledu nabídek bodů | ANDROID ONLY | P2 | REVIEW | POI-001 | 2026-11-10 |
 | UX-024 | Obrazovka PRO na celou obrazovku bez mapy | SHARED | P3 | REVIEW | CORE-007 | 2026-11-13 |
@@ -47,6 +48,7 @@ Aktualizováno: 2026-12-05
 | BUG-006 | Popisky „Bod na mapě“ a „Moje poloha“ se po změně jazyka nepřekládají (pole, oblíbená místa, oblíbené trasy) | ANDROID ONLY | P2 | REVIEW | UX-028 | 2026-11-25 |
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
+| BUG-007 | `deploy-ftp.sh` při selhání nahrání vypsal „Hotovo“ (curl bez `--fail-early`); opraveno, ověřeno na zkušebním FTP, zbývá ostré nasazení | WEB | P1 | REVIEW | – | 2026-12-29 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
@@ -247,6 +249,7 @@ Aktualizováno: 2026-12-05
   - [ ] ověření na produkci po nasazení (uživatel) · [ ] APK po buildu: pruh se nezobrazuje · [ ] reálný telefon, tmavý režim
   - [ ] albánský text kreativ a odkaz na `greengarden.al` potvrdí klient · [ ] zmínit reklamu v `privacy.html` (odkaz s UTM, žádné sledování)
   - [ ] po 2027-01-01 kampaň a soubory `img/promo/gg-ny2027-*` odstranit
+- Jazyk (D-047): kampaň má `langs: ['sq']`, pruh se ukáže jen při albánském rozhraní a po přepnutí jazyka se hned přepočítá; testy `banner.test.js` 8, Playwright: en → sq → en → sq (světlý/tmavý 390, 1280).
 - Poznámky: názvy kreativ bez rozměrů a složka `img/promo/` (filtry reklam v prohlížeči blokovaly `*-728x90.*` a `*-468x60.*`, zjištěno na produkci 2026-12-05; test hlídá, aby název neobsahoval `ŠxV`). Na nízkých stolních oknech je pruh pod okrajem obrazovky (kompromis proti zmenšení mapy). Telefon užší než 320 px pruh neukáže.
 
 ### WEB-011 Výzva k testování na hlavní stránce
