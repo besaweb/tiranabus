@@ -16,13 +16,13 @@ Jen **aktuálně rozpracované** úkoly. Po dokončení úkolu jeho sekci smaž 
 ```
 
 ## DATA-004 Automatické nasazení feedu na FTP
-- Chat: 02 Web · Větev: `feat/DATA-004-deploy-feed` · Aktualizováno: 2026-12-29
+- Chat: 02 Web · Větev: `fix/DATA-004-ftp-certifikat` · Aktualizováno: 2026-12-31
 - Feed 2027 nahrán na tiranabus.al 2026-12-29 ručně (`tools/deploy-feed.sh` z PC, údaje z `.ftp.env`); ověřeno: platnost do 31. 12. 2027, linka 11 po 6 min, `gtfs.zip` shodný s release. PR 72 sloučen.
 - Hotovo: `deploy-feed.yml`, `tools/deploy-feed.sh`, statistiky linek podle sezóny v `tools/build-pages.js`, D-048.
 - Testy: `node --test` 61 OK, 2 přeskočeno (feed 2026-12-21); `build-pages.js` 528 stránek, linka 11 „every 6 min“. 8 scénářů na lokálním FTP prošlo před předáním.
 - Platformy: web ☑ (ruční běh) · android – (WEB ONLY)
-- Problémy: GitHub secrets `FTP_HOST`, `FTP_USER`, `FTP_PASS`, `FTP_DIR` chybí, takže `deploy-feed.yml` po každém `gtfs-watch` selže a hlásí to v issue. Neověřeno, zda FTP pustí servery GitHubu. Místo na FTP 2026-12-30: využito 17,9 MB ze 100 MB.
-- Další krok: uživatel zadá secrets, potom `deploy-feed` spustit ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
+- Problémy: GitHub secrets zadány 2026-12-31. Běh 53048262377 spadl na TLS: FTP server neposílá mezilehlý certifikát. Oprava `tools/ftp-ca.sh` ověřena z PC přes `openssl s_client` (kód 21 → 0); v GitHub Actions zatím ne (workflow běží jen z `main`). Přihlášení k FTP z GitHubu neověřeno. Místo na FTP 2026-12-30: využito 17,9 MB ze 100 MB.
+- Další krok: sloučit PR, spustit `deploy-feed` ručně a po úspěchu DATA-004 → DONE. GTFS-001: ověřit v APK, že načte nový feed.
 - Lokální spuštění na Windows: skript má v pracovní kopii CRLF, spouštět z kopie bez `\r` uložené v `tools/`.
 - Navazující (po souhlasu): feed 2027 má 1. a 2. 1. u linek 4, 8A–C, 11, 15A/B (2. 1. i 10A–C) sečtený sváteční a víkendový řád.
 

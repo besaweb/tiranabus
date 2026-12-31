@@ -40,6 +40,13 @@ jobs:
           gh release download tirana-latest -p gtfs.zip -O new.zip
           unzip -tq new.zip
 
+      - name: Doplnit certifikáty FTP serveru
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+        run: |
+          bash tools/ftp-ca.sh "$RUNNER_TEMP/ftp-ca.pem"
+          echo "CURL_CA_BUNDLE=$RUNNER_TEMP/ftp-ca.pem" >> "$GITHUB_ENV"
+
       - name: Porovnat a nahrát
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
