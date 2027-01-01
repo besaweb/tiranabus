@@ -12,6 +12,19 @@ const Banner = (() => {
         { w: 468, h: 60, src: 'img/promo/gg-ny2027-mid.webp' },
         { w: 320, h: 50, src: 'img/promo/gg-ny2027-slim.webp' }
       ]
+    },
+    {
+      id: 'besaweb-2027',
+      langs: ['sq'],
+      href: 'https://besaweb.al/?utm_source=tiranabus.al&utm_medium=banner&utm_campaign=besaweb2027',
+      alt: 'BesaWeb – faqe interneti për biznesin tuaj, propozim falas',
+      from: '2027-01-01T00:00:00+01:00',
+      to: '2028-01-01T00:00:00+01:00',
+      sizes: [
+        { w: 728, h: 90, src: 'img/promo/besaweb-wide.webp' },
+        { w: 468, h: 60, src: 'img/promo/besaweb-mid.webp' },
+        { w: 320, h: 50, src: 'img/promo/besaweb-slim.webp' }
+      ]
     }
   ];
 
