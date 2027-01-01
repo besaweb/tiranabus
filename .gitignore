@@ -11,3 +11,6 @@ android/keystore.properties
 android/local.properties
 android/.gradle/
 android/ads.properties
+
+.claude/skills/
+skills-lock.json
