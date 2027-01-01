@@ -9,7 +9,12 @@ SYS=${SYS_CA:-/etc/ssl/certs/ca-certificates.crt}
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 
-echo | openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" 2>/dev/null | openssl x509 -out "$T/0.pem"
+for try in 1 2 3 4; do
+  if echo | timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" 2>"$T/err" | openssl x509 -out "$T/0.pem" 2>/dev/null; then break; fi
+  [ $try -lt 4 ] || { tail -3 "$T/err" >&2; echo "::error::Certifikát FTP serveru se nepodařilo načíst ani na 4. pokus"; exit 1; }
+  echo "Certifikát FTP serveru se nenačetl (pokus $try), zkouším znovu"
+  sleep $((try * ${RETRY_WAIT:-10}))
+done
 
 : > "$T/chain.pem"
 n=0
@@ -17,7 +22,7 @@ while [ $n -lt 4 ]; do
   url=$(openssl x509 -in "$T/$n.pem" -noout -ext authorityInfoAccess 2>/dev/null | sed -n 's/.*CA Issuers - URI://p' | head -1)
   [ -n "$url" ] || break
   # kořen už v systému je, jeho stažení smí selhat; úplnost řetězce hlídá verify níže
-  curl -fsS --retry 3 --max-time 30 -o "$T/next.der" "$url" || break
+  curl -fsS --retry 3 --retry-all-errors --max-time 30 -o "$T/next.der" "$url" || break
   n=$((n + 1))
   openssl x509 -inform der -in "$T/next.der" -out "$T/$n.pem"
   cat "$T/$n.pem" >> "$T/chain.pem"
