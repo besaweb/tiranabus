@@ -48,8 +48,6 @@ Aktualizováno: 2026-12-30
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | BUG-008 | `deploy-ftp.sh` skončí na Git for Windows bez `unzip`; zip zkontroluje `tar` z Windows (ověřeno na dobrém a poškozeném zipu, zbývá ostré nasazení) | WEB | P2 | REVIEW | – | 2026-12-30 |
-| WEB-014 | Automatické nasazení webu na FTP po merge do `main` | WEB | P2 | REVIEW | – | 2027-01-01 |
-| WEB-013 | Reklamní pruh BesaWeb (jen sq, 2027) | WEB | P2 | REVIEW | WEB-012 | 2027-01-01 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |
@@ -240,17 +238,6 @@ Aktualizováno: 2026-12-30
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
 
-### WEB-014 Automatické nasazení webu na FTP
-- Oblast: `.github/workflows/deploy-web.yml`, `deploy-feed.yml` (fronta) · WEB ONLY (APK se staví zvlášť) · P2 · REVIEW (zadání uživatele 2027-01-01; D-049)
-- Kritéria: [ ] první běh po merge prošel · [ ] web na tiranabus.al odpovídá `main`
-
-### WEB-013 Reklamní pruh BesaWeb
-- Oblast: `js/banner.js`, `img/promo/besaweb-*.webp` · WEB ONLY (stejný pruh jako WEB-012) · P2 · REVIEW (zadání uživatele 2027-01-01)
-- Popis: kampaň `besaweb-2027` v `Banner.CAMPAIGNS`, jen albánské rozhraní (`langs: ['sq']`), 2027-01-01 až 2027-12-31, odkaz na `besaweb.al` s UTM. Text „Faqe interneti për biznesin tuaj“.
-- Kritéria:
-  - [x] testy `banner.test.js` 8/8
-  - [ ] prohlížeč (desktop, telefon) · [ ] nasazení na tiranabus.al (FTP) a kontrola · [ ] albánský text potvrdí rodilý mluvčí
-
 ### WEB-012 Reklamní pruh Green Garden (silvestr 2027)
 - Oblast: `js/banner.js`, `#adbar` v `index.html`, `app.js` (`adPlace`, `adRender`), `style.css`, `img/promo/`, `android/build.gradle`, `tests/banner.test.js` · WEB ONLY (APK reklamy řeší AdMob a Pro, D-039, MKT-001; pruh se v APK odstraní podle `window.APP_VERSION` a `img/promo/**` je vyloučeno z Gradle `include`) · P2 · REVIEW (zadání uživatele 2026-12-05; D-046)
 - Popis: statický reklamní pruh pod aplikací pro klienta BesaWeb (restaurace Green Garden, silvestrovská oslava). Tři kreativy WebP v 2× (728 × 90, 468 × 60, 320 × 50) podle šířky pruhu, odkaz na `greengarden.al` s UTM (`rel="sponsored noopener"`, nová karta), popisek „Reklama“ v 16 jazycích (`adLabel`). Kampaň v `Banner.CAMPAIGNS` s oknem `from` / `to` (2026-12-05 až 2026-12-31 včetně), po skončení se pruh sám skryje. Bez ceny v kreativě. Bez skriptů třetích stran, takže bez souhlasu.
@@ -305,6 +292,8 @@ Aktualizováno: 2026-12-30
 
 | ID | Název | Dokončeno | Release |
 |---|---|---|---|
+| WEB-013 | Reklamní pruh BesaWeb (`besaweb-2027`, jen sq, do 31. 12. 2027); na tiranabus.al zkontroloval uživatel. Albánský text rodilým mluvčím neověřen | 2027-01-01 | tiranabus.al 29b7221 |
+| WEB-014 | `deploy-web.yml`: po merge do `main` nasadí web na FTP (D-049); první běh prošel | 2027-01-01 | tiranabus.al 2ec6909 |
 | DOC-001 | Dokumentační struktura `docs/`, nový CLAUDE.md | 2026-11-07 | PR #3 |
 | TEST-001 | Testy v Node + CI na Pull Requestech (CI zelené) | 2026-11-07 | PR #4 |
 | TEST-002 | Kontrola úplnosti překladů (12 jazyků, i Android slovníky) | 2026-11-07 | PR #4 |
