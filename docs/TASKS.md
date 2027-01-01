@@ -48,6 +48,7 @@ Aktualizováno: 2026-12-30
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | BUG-008 | `deploy-ftp.sh` skončí na Git for Windows bez `unzip`; zip zkontroluje `tar` z Windows (ověřeno na dobrém a poškozeném zipu, zbývá ostré nasazení) | WEB | P2 | REVIEW | – | 2026-12-30 |
+| WEB-014 | Automatické nasazení webu na FTP po merge do `main` | WEB | P2 | REVIEW | – | 2027-01-01 |
 | WEB-013 | Reklamní pruh BesaWeb (jen sq, 2027) | WEB | P2 | REVIEW | WEB-012 | 2027-01-01 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
@@ -238,6 +239,10 @@ Aktualizováno: 2026-12-30
 - Kritéria:
   - [x] testy 54/54 (nový: `poiFromPlace`, `poiDup`) · [x] prohlížeč, šířka telefonu: hledání „yamato“, uložení, druhé uložení ukáže hlášku o duplicitě
   - [ ] APK · [ ] telefon (uživatel) · [ ] hledání v albánštině a angličtině, ulice
+
+### WEB-014 Automatické nasazení webu na FTP
+- Oblast: `.github/workflows/deploy-web.yml`, `deploy-feed.yml` (fronta) · WEB ONLY (APK se staví zvlášť) · P2 · REVIEW (zadání uživatele 2027-01-01; D-049)
+- Kritéria: [ ] první běh po merge prošel · [ ] web na tiranabus.al odpovídá `main`
 
 ### WEB-013 Reklamní pruh BesaWeb
 - Oblast: `js/banner.js`, `img/promo/besaweb-*.webp` · WEB ONLY (stejný pruh jako WEB-012) · P2 · REVIEW (zadání uživatele 2027-01-01)
