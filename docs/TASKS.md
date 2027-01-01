@@ -31,7 +31,6 @@ Aktualizováno: 2026-12-30
 | GTFS-004 | `fare_*` a odkazy na PDF řády (`timetable_pages.txt`) | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-002 | Skript pro přegenerování `data/gtfs-extra.zip` | SHARED | P3 | BACKLOG | – | 2026-11-07 |
 | DATA-003 | Kontrola stránky Luna v hlídání feedu | SHARED | P3 | BACKLOG | DATA-001 | 2026-11-07 |
-| DATA-004 | Automatické nasazení feedu a SEO stránek na FTP (`deploy-feed.yml`) | WEB | P1 | REVIEW | sloučení opravy certifikátu a ostrý běh | 2026-12-31 |
 | WEB-002 | Odznak Google Play jako odkaz na aplikaci | WEB | P3 | BLOCKED | publikace v Play | 2026-11-07 |
 | SEO-002 | Stránky jednotlivých zastávek, schema.org pro linky (abecední přehled `/{jazyk}/stops/` hotový, čeká na PR) | WEB | P3 | REVIEW | – | 2026-11-07 |
 | UX-019 | Jen jedna karta (Oblíbené zastávky / trasy / Moje místa) naráz | ANDROID ONLY | P3 | REVIEW | – | 2026-11-10 |
@@ -329,3 +328,4 @@ Aktualizováno: 2026-12-30
 | BUG-002 | Plánovač vracel spojení s chůzí začínající před zadaným časem (příčina: `tidy` nehlídal čas začátku první chůze; oprava parametrem `tOrg`; test bez `todo`, snapshot přegenerován, nejlepší příjezd ve 160 dotazech nikdy horší) | 2026-11-09 | – |
 | WEB-001 | `deploy-ftp.sh` odmítne běh mimo `main`, s necommitovanými změnami sledovaných souborů a při rozdílu proti `origin/main` (guardy ověřeny odděleně, skript samotný se nespouštěl) | 2026-11-09 | – |
 | WEB-003 | Kontaktní formulář `contact.html` + `contact.php` (12 jazyků, až 3 přílohy), odkaz „Kontakt“ v menu, v hlavičce a v patičce, karta BesaWeb; odeslání ověřeno na tiranabus.al (jen web, v APK není, D-037) | 2026-11-16 | tiranabus.al 86ed03f |
+| DATA-004 | Automatické nasazení feedu a SEO stránek na FTP (`deploy-feed.yml`, mezilehlé certifikáty doplňuje `tools/ftp-ca.sh`); ověřeno během 53049415294 v GitHub Actions | 2027-01-01 | PR #72, #77 |
