@@ -1,0 +1,69 @@
+name: deploy-web
+# Po merge do main nahraje web na tiranabus.al přes deploy-ftp.sh. Secrets: FTP_HOST, FTP_USER, FTP_PASS, FTP_DIR.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.php'
+      - '*.txt'
+      - '*.xml'
+      - .htaccess
+      - favicon.ico
+      - 'css/**'
+      - 'js/**'
+      - 'data/**'
+      - 'img/**'
+      - tools/build-pages.js
+      - deploy-ftp.sh
+      - .github/workflows/deploy-web.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ftp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Stáhnout feed z release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download tirana-latest -p gtfs.zip
+          unzip -tq gtfs.zip
+
+      - name: Testy
+        run: node --test "tests/*.test.js"
+
+      - name: Doplnit certifikáty FTP serveru
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+        run: |
+          bash tools/ftp-ca.sh "$RUNNER_TEMP/ftp-ca.pem"
+          echo "CURL_CA_BUNDLE=$RUNNER_TEMP/ftp-ca.pem" >> "$GITHUB_ENV"
+
+      - name: Nahrát web
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+        run: |
+          for v in FTP_HOST FTP_USER FTP_PASS FTP_DIR; do printf '%s=%q\n' "$v" "${!v}"; done > .ftp.env
+          bash deploy-ftp.sh

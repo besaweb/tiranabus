@@ -1,6 +1,6 @@
 name: deploy-feed
 # Po gtfs-watch nahraje na tiranabus.al nový gtfs.zip a SEO stránky, pokud se liší od toho, co na FTP je.
-# Kód webu nenasazuje (deploy-ftp.sh). Secrets: FTP_HOST, FTP_USER, FTP_PASS, FTP_DIR.
+# Kód webu nasazuje deploy-web.yml. Secrets: FTP_HOST, FTP_USER, FTP_PASS, FTP_DIR.
 
 on:
   workflow_run:
@@ -13,7 +13,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: deploy-feed
+  group: ftp
   cancel-in-progress: false
 
 env:
