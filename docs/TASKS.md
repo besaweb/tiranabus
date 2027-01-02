@@ -48,6 +48,7 @@ Aktualizováno: 2026-12-30
 | UX-029 | Moje místa: zřetelná volba „Přidat místo“ (popisek nad tlačítky, tip o podržení prstu i při neprázdném seznamu) | ANDROID ONLY | P3 | REVIEW | – | 2026-11-28 |
 | UX-030 | Moje místa: přidání místa vyhledáním v POI (`poi.json`) | ANDROID ONLY | P3 | REVIEW | UX-029 | 2026-11-28 |
 | BUG-008 | `deploy-ftp.sh` skončí na Git for Windows bez `unzip`; zip zkontroluje `tar` z Windows (ověřeno na dobrém a poškozeném zipu, zbývá ostré nasazení) | WEB | P2 | REVIEW | – | 2026-12-30 |
+| BUG-009 | Nasazení na FTP padá, když se GitHub napoprvé nepřipojí k serveru: `ftp-ca.sh` zkusí připojení 3× a vypíše chybu, `ftp-retry.yml` selhaný běh jednou zopakuje na novém runneru (zbývá ověřit v Actions po merge) | WEB | P2 | REVIEW | – | 2027-01-02 |
 | WEB-012 | Reklamní pruh Green Garden (Ndërrimi i Viteve 2027) pod aplikací, jen web, do 31. 12. 2026 | WEB | P2 | REVIEW | – | 2026-12-05 |
 | WEB-011 | Výzva k testování místo „Tirana Bus brzy na Google Play“ (text, tlačítko na `testers.html`, obrázek) | WEB | P3 | REVIEW | WEB-010 | 2026-12-04 |
 | WEB-010 | Stránka pro testery Androidu (`testers.html`, en + sq, odeslání přes `contact.php`) | WEB | P2 | REVIEW | WEB-003 | 2026-12-04 |

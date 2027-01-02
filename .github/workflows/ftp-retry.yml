@@ -1,0 +1,25 @@
+name: ftp-retry
+# Selhané nasazení na FTP jednou zopakuje na novém runneru (jiná IP adresa), viz BUG-009.
+
+on:
+  workflow_run:
+    workflows: [deploy-feed, deploy-web]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Počkat a spustit znovu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          sleep 120
+          gh run rerun "$RUN" --failed
