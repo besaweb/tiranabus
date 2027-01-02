@@ -9,7 +9,15 @@ SYS=${SYS_CA:-/etc/ssl/certs/ca-certificates.crt}
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 
-echo | openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" 2>/dev/null | openssl x509 -out "$T/0.pem"
+for i in 1 2 3; do
+  rc=0
+  echo | timeout 20 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$FTP_HOST" >"$T/s.txt" 2>"$T/err.txt" || rc=$?
+  if openssl x509 -in "$T/s.txt" -out "$T/0.pem" 2>/dev/null; then break; fi
+  [ $rc -ne 124 ] || echo "vypršel limit 20 s" >> "$T/err.txt"
+  echo "FTP server neposlal certifikát (pokus $i/3, kód $rc): $(grep -v '^Connecting to' "$T/err.txt" | tail -3 | tr '\n' ' ')" >&2
+  [ $i -lt 3 ] || { echo "::error::K FTP serveru se nejde připojit"; exit 1; }
+  sleep 10
+done
 
 : > "$T/chain.pem"
 n=0
